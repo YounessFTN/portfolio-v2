@@ -2,7 +2,7 @@
 
 > Youness Fatine est développeur full stack freelance basé à Lyon (France). Il conçoit, développe et met en production des logiciels SaaS, MVP et applications web sur mesure (Next.js, React, Node.js, SQL, Prisma, Stripe), pour des clients à Lyon et partout en France. Réponse sous 24 h ouvrées.
 
-Ce site (https://www.fatine.fr) est son portfolio et sa page de contact. Langue : français (il travaille aussi en anglais et en italien). Les projets de démonstration listés ci-dessous sont des projets personnels ou d'études, pas des missions clients.
+Ce site (https://www.fatine.fr) est son portfolio et sa page de contact. Langue : français (il travaille aussi en anglais et en italien). Les projets listés ci-dessous sont ses propres produits en production, une boutique en ligne réalisée de A à Z, et des projets d'études.
 
 ## Offre
 - [Création de logiciel SaaS sur mesure](https://www.fatine.fr/services/creation-saas): ce que comprend un SaaS développé sur mesure (comptes et rôles, abonnements Stripe, multi-entreprise, tableau de bord, back-office), méthode en 4 étapes, stack technique, budgets indicatifs, questions fréquentes.
@@ -17,6 +17,11 @@ Ce site (https://www.fatine.fr) est son portfolio et sa page de contact. Langue 
 
 ## Projets
 - [Liste des projets](https://www.fatine.fr/work)
+- [Rzner](https://www.fatine.fr/work/rzner): webmail SaaS pour toutes les adresses pro d'un nom de domaine dans une seule boîte, prix fixe par espace (Next.js, Prisma, PostgreSQL, API Resend, serveur MCP pour Claude), 2026. Site : https://www.rzner.com
+- [Sabriom](https://www.fatine.fr/work/sabriom): logiciel des agences de porte-à-porte, une appli par usage et un seul compte (Next.js, PostgreSQL sur Neon, MapLibre), 2026. Site : https://sabriom.com
+- [Elementor MCP](https://www.fatine.fr/work/mcp-elementor): plugin WordPress qui permet à Claude ou ChatGPT de construire des pages Elementor fidèles à une maquette (PHP, MCP, OAuth 2.1 ; site de vente Next.js et Stripe), 2026. Site : https://www.mcp-elementor.com/fr
+- [Qoul](https://www.fatine.fr/work/qoul): menu QR code et NFC avec commande et paiement à table pour restaurants, projet de fin de licence en production chez plusieurs restaurateurs (Next.js, NestJS, PostgreSQL, Redis), 2026. Site : https://qoul.fr
+- [Promo Sap](https://www.fatine.fr/work/promosap): boutique Shopify d'un magasin de streetwear à Chambéry, thème, photos produits et expéditions Sendcloud, 2026. Site : https://promosap.fr
 - [Poukaves](https://www.fatine.fr/work/poukaves): plateforme anonyme et sécurisée de signalement de problèmes sociaux, environnementaux et civiques (Next.js, Prisma). Démo : https://poukaves.vercel.app/
 - [Iberic X](https://www.fatine.fr/work/iberic-x): site e-commerce fictif FC Barcelone x Nike (React, Tailwind CSS, Node.js, Stripe, maquettes Figma), 2024.
 - [Supp & Game](https://www.fatine.fr/work/supp-and-game): site d'un événement caritatif gaming avec éléments 3D, 2024.

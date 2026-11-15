@@ -1,0 +1,35 @@
+---
+title: "Sabriom : le logiciel des agences de porte-à-porte (Next.js, Neon)"
+publishedAt: "2026-10-14"
+summary: "Une appli par usage et un seul compte pour toute l'agence : suivi des ventes, secteurs sur la carte, rue au GPS, cours de vente et Sabriom AI. Monorepo Next.js, base PostgreSQL centrale sur Neon."
+images:
+  - "/images/projects/sabriom/01-cover.webp"
+  - "/images/projects/sabriom/02-applis.webp"
+  - "/images/projects/sabriom/03-agence.webp"
+  - "/images/projects/sabriom/04-une-marque.webp"
+team:
+  - name: "Youness Fatine"
+    role: "Fondateur, développeur full stack"
+    avatar: "/images/avatar.webp"
+    linkedIn: "https://www.linkedin.com/in/youness-fatine-developpeur-lyon/"
+link: "https://sabriom.com"
+---
+
+## Présentation
+
+Sabriom regroupe les outils d'une agence de vente en face-à-face (street marketing, collecte de dons) : suivi des ventes, secteurs sur la carte, rue au GPS, notes de cours et Sabriom AI, l'assistant de vente. Chaque vendeur installe sur son iPhone les applis dont il a besoin et se connecte partout avec le même compte. Le franchisé suit son agence depuis un espace dédié.
+
+## Les applis
+
+- **Sales** : suivi des ventes, commissions et dates de versement
+- **Maps** : secteurs de l'agence et passages de l'équipe sur la carte
+- **Street** : la rue au GPS et les notes de porte
+- **Notes** et **Sabriom AI** : les cours de vente et un assistant qui répond à partir de ces cours
+
+## Points techniques
+
+- Monorepo : une appli Next.js par usage, chacune avec son projet Vercel, toutes servies sous sabriom.com
+- Une seule base PostgreSQL sur Neon pour toutes les applis, Prisma pour la carte
+- Un seul compte vendeur : session partagée entre les applis, connexion Google avec Better Auth
+- Cartes MapLibre GL
+- Intégration Stripe pour les abonnements des agences, Resend pour les e-mails

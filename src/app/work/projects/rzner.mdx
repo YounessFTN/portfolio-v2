@@ -1,0 +1,41 @@
+---
+title: "Rzner : webmail SaaS pour adresses pro sur votre domaine (Next.js, Resend)"
+publishedAt: "2026-11-08"
+summary: "Le webmail pour toutes vos adresses pro, sur votre propre nom de domaine : toutes les adresses dans une seule boîte, en temps réel, pour un prix fixe par espace. Next.js, Prisma, API Resend et serveur MCP pour Claude."
+images:
+  - "/images/projects/rzner/01-cover.webp"
+  - "/images/projects/rzner/02-fonctionnalites.webp"
+  - "/images/projects/rzner/03-claude.webp"
+  - "/images/projects/rzner/04-tarifs.webp"
+team:
+  - name: "Youness Fatine"
+    role: "Fondateur, développeur full stack"
+    avatar: "/images/avatar.webp"
+    linkedIn: "https://www.linkedin.com/in/youness-fatine-developpeur-lyon/"
+link: "https://www.rzner.com"
+---
+
+## Présentation
+
+Rzner réunit toutes les adresses d'un domaine (contact@, prenom@…) dans une seule boîte, en temps réel, pour un prix fixe par espace et jamais par adresse. L'utilisateur branche sa propre clé Resend : il n'a pas besoin de Google Workspace pour envoyer et recevoir ses e-mails professionnels.
+
+## Fonctionnalités
+
+- **Toutes les adresses dans une boîte** : plusieurs domaines, adresses à volonté, boîtes privées pour l'équipe
+- **Réception en temps réel** : Resend Inbound (MX, puis webhook), stockage durable en base
+- **Réponses en fil de discussion** : envoi depuis l'adresse qui a reçu le message, en-têtes `In-Reply-To` et `References`
+- **Service client avec Claude** : un serveur MCP permet à Claude de lire les conversations et de préparer des brouillons à relire
+- **Tarifs** : gratuit pour commencer, puis 9 € HT par mois et par espace
+
+## Mon rôle
+
+Conception, développement et mise en production du produit de bout en bout : interface du webmail, API, base de données, intégration Resend, serveur MCP et page d'accueil.
+
+## Points techniques
+
+- Next.js 16 (App Router, server actions) et Tailwind CSS 4
+- Prisma 7 et PostgreSQL
+- API Resend pour l'envoi et la réception
+- Secrets (clé API, secret de webhook) chiffrés en AES-256-GCM, HTML des e-mails rendu dans une iframe isolée
+- Serveur MCP (Model Context Protocol) pour Claude
+- Déploiement sur Vercel

@@ -73,11 +73,11 @@ const home: Home = {
         <strong className="ml-4">Projet à la une</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Poukaves : app full stack Next.js & Prisma
+          Rzner : webmail SaaS sur votre domaine
         </Text>
       </Row>
     ),
-    href: "/work/poukaves",
+    href: "/work/rzner",
   },
   subline: (
     <>
@@ -308,7 +308,7 @@ const work: Work = {
   path: "/work",
   label: "Projets",
   title: `Projets full stack & applications web | ${person.name}`,
-  description: `Projets full stack de ${person.name} : application Next.js et Prisma, e-commerce React avec Stripe, objets connectés, interfaces 3D. Contexte, rôle et choix techniques.`,
+  description: `Projets de ${person.name} en production : SaaS Next.js (Rzner, Sabriom, Qoul), plugin WordPress IA (Elementor MCP), boutique Shopify (Promo Sap), et projets d'études. Contexte, rôle et choix techniques.`,
 };
 
 const gallery: Gallery = {

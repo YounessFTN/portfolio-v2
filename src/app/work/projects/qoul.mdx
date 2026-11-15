@@ -1,0 +1,38 @@
+---
+title: "Qoul : menu QR code et NFC avec commande et paiement à table (Next.js, NestJS)"
+publishedAt: "2026-01-21"
+summary: "Le menu QR code et NFC qui laisse les clients d'un restaurant commander et payer seuls, avec ticket imprimé en cuisine. Projet de fin de licence devenu SaaS en production chez plusieurs restaurateurs."
+images:
+  - "/images/projects/qoul/01-cover.webp"
+  - "/images/projects/qoul/02-clients-pilotage.webp"
+  - "/images/projects/qoul/03-tarifs.webp"
+  - "/images/projects/qoul/04-comparatif.webp"
+team:
+  - name: "Youness Fatine"
+    role: "Développeur full stack"
+    avatar: "/images/avatar.webp"
+    linkedIn: "https://www.linkedin.com/in/youness-fatine-developpeur-lyon/"
+link: "https://qoul.fr"
+---
+
+## Présentation
+
+Avec Qoul, le client d'un restaurant scanne le QR code ou approche son téléphone de la carte NFC, choisit ses plats et ses options, puis paie sans attendre un serveur. Le ticket s'imprime automatiquement en cuisine, et le restaurateur gère sa carte en temps réel depuis une tablette.
+
+Qoul est né comme projet de fin de licence en informatique. Il tourne aujourd'hui en production chez plusieurs restaurateurs.
+
+## Fonctionnalités
+
+- **Commande et paiement autonomes** : sur place, à emporter ou en livraison avec sa propre équipe
+- **Tableau des commandes en temps réel** : en attente de paiement, en préparation, prête
+- **Ticket imprimé automatiquement** en cuisine
+- **Statistiques de ventes**, facturation numérotée et export comptable
+- **Tarifs** : offre gratuite sans carte bancaire, ou forfait Pro à 79 € par mois
+
+## Points techniques
+
+- Front-end Next.js 16 (App Router)
+- API NestJS 11
+- PostgreSQL 16 et Prisma 7
+- Redis 7 et WebSocket pour le temps réel
+- Monorepo Turborepo, environnements Docker (dev, staging, production)
