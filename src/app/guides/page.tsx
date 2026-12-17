@@ -1,8 +1,9 @@
-import { ContactCta, PageHero } from "@/components";
+import { ContactCta } from "@/components";
+import { GuideHero } from "@/components/guides/GuideHero";
 import { GuideCards } from "@/components/guides/GuideCards";
 import styles from "@/components/guides/guides.module.scss";
 import { JsonLd } from "@/components/JsonLd";
-import { baseURL, contact, guides as guidesPage, saas } from "@/resources";
+import { baseURL, guides as guidesPage } from "@/resources";
 import { breadcrumb, webPage } from "@/resources/jsonld";
 import { getGuides } from "@/utils/guides";
 import { pageMetadata } from "@/utils/metadata";
@@ -20,7 +21,7 @@ export default function Guides() {
   const guides = getGuides();
 
   return (
-    <Column maxWidth="l" fillWidth gap="80" paddingBottom="12" s={{ gap: "48" }}>
+    <Column fillWidth gap="104" paddingBottom="12" horizontal="center" s={{ gap: "64" }}>
       <JsonLd
         nodes={[
           webPage({
@@ -46,17 +47,13 @@ export default function Guides() {
           ]),
         ]}
       />
-      <PageHero
-        label="Guides · Créer son SaaS"
+      <GuideHero
+        index="Guides · Créer son SaaS"
         title={"Vous avez une idée de SaaS\u00a0?"}
         accent="Voici comment la lancer."
         description="Des guides concrets pour passer de l'idée au logiciel en ligne, même sans être développeur : les étapes, les prix, le MVP, le cahier des charges et le choix du prestataire."
-        actions={[
-          { label: "Décrire mon projet", href: contact.path },
-          { label: "Création de SaaS", href: saas.path, variant: "secondary" },
-        ]}
       />
-      <div className={styles.layout}>
+      <div className={styles.page}>
         <GuideCards as="h2" />
       </div>
       <ContactCta

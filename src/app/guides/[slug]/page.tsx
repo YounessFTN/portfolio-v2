@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ContactCta, CustomMDX, PageHero, ScrollToHash } from "@/components";
+import Link from "next/link";
+import { ContactCta, CustomMDX, ScrollToHash } from "@/components";
+import { GuideAside } from "@/components/guides/GuideAside";
+import { GuideHero } from "@/components/guides/GuideHero";
+import { guideMdxComponents } from "@/components/guides/guideMdx";
 import { GuideCards } from "@/components/guides/GuideCards";
 import styles from "@/components/guides/guides.module.scss";
-import { SectionHead } from "@/components/home/SectionHead";
 import sections from "@/components/home/Sections.module.scss";
 import { JsonLd } from "@/components/JsonLd";
-import { about, baseURL, contact, guides, person } from "@/resources";
+import { about, baseURL, guides, person } from "@/resources";
 import { article, breadcrumb, faqPage, webPage } from "@/resources/jsonld";
 import { getGuides, readingTime, splitGuideTitle } from "@/utils/guides";
 import { pageMetadata } from "@/utils/metadata";
@@ -60,9 +63,10 @@ export default async function Guide({ params }: { params: Promise<{ slug: string
   const { head, tail } = splitGuideTitle(guide.metadata.title);
   const faq = guide.metadata.faq ?? [];
   const minutes = readingTime(guide.content);
+  const number = String(getGuides().findIndex((g) => g.slug === guide.slug) + 1).padStart(2, "0");
 
   return (
-    <Column maxWidth="l" fillWidth gap="80" paddingBottom="12" s={{ gap: "48" }}>
+    <Column fillWidth gap="104" paddingBottom="12" horizontal="center" s={{ gap: "64" }}>
       <JsonLd
         nodes={[
           webPage({
@@ -89,62 +93,61 @@ export default async function Guide({ params }: { params: Promise<{ slug: string
         ]}
       />
 
-      <PageHero
-        label={`Guide · ${minutes} min de lecture`}
+      <GuideHero
+        index={`Guide ${number} · ${minutes} min de lecture`}
         title={tail ? `${head} :` : head}
         accent={tail || undefined}
         description={guide.metadata.summary}
-        actions={[
-          { label: "Décrire mon projet", href: contact.path },
-          { label: "Tous les guides", href: guides.path, variant: "secondary" },
-        ]}
-      >
-        <p className={styles.meta}>
-          <span>Par {person.name}</span>
-          <span>Mis à jour le {formatDay(guide.metadata.updatedAt || guide.metadata.publishedAt)}</span>
-        </p>
-      </PageHero>
+      />
 
-      <div className={styles.layout}>
-        <article className={styles.article}>
-          <CustomMDX source={guide.content} />
-        </article>
+      <div className={styles.page}>
+        <div className={styles.body}>
+          <div className={styles.main}>
+            <article className={styles.article}>
+              <CustomMDX source={guide.content} components={guideMdxComponents as any} />
+            </article>
 
-        <aside className={styles.author} aria-label="À propos de l'auteur">
-          {/* biome-ignore lint/a11y/useAltText: decorative, the name follows */}
-          <img src={person.avatar} alt="" width={56} height={56} />
-          <p>
-            <strong>{person.name}</strong>
-            Développeur full stack freelance à Lyon. Je conçois et développe des SaaS et des
-            logiciels sur mesure, dont mes propres produits en production.{" "}
-            <a href={about.path}>En savoir plus</a>
-          </p>
-        </aside>
+            {faq.length > 0 && (
+              <section aria-labelledby="guide-faq">
+                <h2 id="guide-faq" className={styles.blockTitle}>
+                  Questions fréquentes
+                </h2>
+                <div className={sections.faqList}>
+                  {faq.map((item, index) => (
+                    <details key={item.question} className={sections.faqItem} open={index === 0}>
+                      <summary>
+                        {item.question}
+                        <span className={sections.faqToggle} aria-hidden="true" />
+                      </summary>
+                      <p>{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
 
-        {faq.length > 0 && (
-          <section className={styles.faq} aria-labelledby="guide-faq">
-            <h2 id="guide-faq">Questions fréquentes</h2>
-            <div className={sections.faqList}>
-              {faq.map((item, index) => (
-                <details key={item.question} className={sections.faqItem} open={index === 0}>
-                  <summary>
-                    {item.question}
-                    <span className={sections.faqToggle} aria-hidden="true" />
-                  </summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
+            <div className={styles.author}>
+              {/* biome-ignore lint/a11y/useAltText: decorative, the name follows */}
+              <img src={person.avatar} alt="" width={56} height={56} />
+              <p>
+                <strong>
+                  Par {person.name}, mis à jour le{" "}
+                  {formatDay(guide.metadata.updatedAt || guide.metadata.publishedAt)}
+                </strong>
+                Développeur full stack freelance à Lyon. Je conçois et développe des SaaS et des
+                logiciels sur mesure, dont mes propres produits en production.{" "}
+                <Link href={about.path}>En savoir plus</Link>
+              </p>
             </div>
-          </section>
-        )}
+          </div>
 
-        <section className={styles.section} aria-labelledby="more-guides">
-          <SectionHead
-            index="+"
-            label="Guides"
-            title="Pour aller"
-            accent="plus loin."
-          />
+          <GuideAside />
+        </div>
+
+        <section aria-labelledby="more-guides">
+          <h2 id="more-guides" className={styles.blockTitle}>
+            Pour aller plus loin
+          </h2>
           <GuideCards exclude={[guide.slug]} limit={3} />
         </section>
       </div>
