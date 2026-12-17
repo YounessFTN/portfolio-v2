@@ -19,6 +19,16 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  /** Guides : date of the last real update (ISO 8601). */
+  updatedAt?: string;
+  /** Guides : shorter <title> when the H1 is long. */
+  seoTitle?: string;
+  /** Guides : short title for cards and breadcrumbs. */
+  label?: string;
+  /** Guides : questions answered at the end of the article (FAQPage JSON-LD). */
+  faq?: { question: string; answer: string }[];
+  /** Guides : main search queries the page answers. */
+  keywords?: string[];
 };
 
 import { notFound } from "next/navigation";
@@ -49,6 +59,11 @@ function readMDXFile(filePath: string) {
     tag: data.tag || [],
     team: data.team || [],
     link: data.link || "",
+    updatedAt: data.updatedAt || data.publishedAt,
+    seoTitle: data.seoTitle || "",
+    label: data.label || "",
+    faq: data.faq || [],
+    keywords: data.keywords || [],
   };
 
   return { metadata, content };

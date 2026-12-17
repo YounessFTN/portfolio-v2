@@ -189,3 +189,38 @@ export const project = (p: {
   ...(p.link && { url: p.link }),
   ...(p.keywords?.length && { keywords: p.keywords.join(", ") }),
 });
+
+export const faqPage = (path: string, items: { question: string; answer: string }[]): Node => ({
+  "@type": "FAQPage",
+  "@id": `${abs(path)}#faq`,
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+});
+
+export const article = (a: {
+  path: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt?: string;
+  image?: string;
+  keywords?: string[];
+}): Node => ({
+  "@type": "Article",
+  "@id": `${abs(a.path)}#article`,
+  headline: a.title,
+  description: a.description,
+  datePublished: a.publishedAt,
+  dateModified: a.updatedAt || a.publishedAt,
+  inLanguage: "fr-FR",
+  author: { "@id": ids.person },
+  publisher: { "@id": ids.person },
+  mainEntityOfPage: { "@id": `${abs(a.path)}#webpage` },
+  isPartOf: { "@id": ids.website },
+  about: { "@id": ids.service },
+  ...(a.image && { image: a.image.startsWith("http") ? a.image : abs(a.image) }),
+  ...(a.keywords?.length && { keywords: a.keywords.join(", ") }),
+});

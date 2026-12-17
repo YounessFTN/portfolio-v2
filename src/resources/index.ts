@@ -11,6 +11,7 @@ export {
   cv,
   contact,
   saas,
+  guides,
 } from "./content";
 
 export {
