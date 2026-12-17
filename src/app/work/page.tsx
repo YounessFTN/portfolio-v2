@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/utils/metadata";
 import { breadcrumb, webPage } from "@/resources/jsonld";
 import { getPosts } from "@/utils/utils";
-import { Column, Heading } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { baseURL, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
 import { ContactCta } from "@/components";
@@ -24,12 +24,14 @@ export default function Work() {
             extra: {
               mainEntity: {
                 "@type": "ItemList",
-                itemListElement: getPosts(["src", "app", "work", "projects"]).map((post, index) => ({
-                  "@type": "ListItem",
-                  position: index + 1,
-                  url: `${baseURL}${work.path}/${post.slug}`,
-                  name: post.metadata.title,
-                })),
+                itemListElement: getPosts(["src", "app", "work", "projects"]).map(
+                  (post, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    url: `${baseURL}${work.path}/${post.slug}`,
+                    name: post.metadata.title,
+                  }),
+                ),
               },
             },
           }),
@@ -39,10 +41,7 @@ export default function Work() {
           ]),
         ]}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        Projets & réalisations
-      </Heading>
-      <Projects />
+      <Projects title="Projets & réalisations" eyebrow="Portfolio" headingLevel="h1" />
       <ContactCta title="Votre projet pourrait être le prochain" />
     </Column>
   );
