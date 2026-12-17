@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Chip, Column, Feedback, Input, Row, Text, Textarea } from "@once-ui-system/core";
+import {
+  Button,
+  Chip,
+  Column,
+  Feedback,
+  Input,
+  Row,
+  Text,
+  Textarea,
+} from "@once-ui-system/core";
 import { contact, person } from "@/resources";
 import styles from "./ContactForm.module.scss";
 
@@ -91,8 +100,8 @@ export const ContactForm = () => {
       >
         <Text variant="heading-strong-l">Merci {name.split(" ")[0]}, c'est bien reçu !</Text>
         <Text onBackground="neutral-weak" wrap="balance">
-          Je reviens vers vous à {email} ({contact.responseTime.toLowerCase()}). En attendant, vous
-          pouvez réserver directement un appel découverte.
+          Je reviens vers vous à {email} ({contact.responseTime.toLowerCase()}). En
+          attendant, vous pouvez réserver directement un appel découverte.
         </Text>
         {contact.calendar.display && (
           <Button

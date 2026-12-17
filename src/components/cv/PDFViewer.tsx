@@ -1,6 +1,13 @@
 "use client";
 
-import { Button, Column, IconButton, Row, Spinner, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  IconButton,
+  Row,
+  Spinner,
+  Text,
+} from "@once-ui-system/core";
 import { useCallback, useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -28,16 +35,21 @@ export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
     }
   }, [file]);
 
-  const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
-    setNumPages(numPages);
-    setIsLoading(false);
-    setError(null);
-  }, []);
+  const onDocumentLoadSuccess = useCallback(
+    ({ numPages }: { numPages: number }) => {
+      setNumPages(numPages);
+      setIsLoading(false);
+      setError(null);
+    },
+    [],
+  );
 
   const onDocumentLoadError = useCallback((err: Error) => {
     console.error("Error loading PDF:", err);
     setIsLoading(false);
-    setError("Impossible de charger le fichier PDF. Vérifiez que le fichier existe.");
+    setError(
+      "Impossible de charger le fichier PDF. Vérifiez que le fichier existe.",
+    );
   }, []);
 
   useEffect(() => {
@@ -115,7 +127,12 @@ export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
       </Row>
 
       {/* PDF Container */}
-      <Column fillWidth horizontal="center" padding="m" style={{ minHeight: "500px" }}>
+      <Column
+        fillWidth
+        horizontal="center"
+        padding="m"
+        style={{ minHeight: "500px" }}
+      >
         {(isLoading || !pdfUrl) && !error && (
           <Column
             fillWidth
