@@ -245,3 +245,7 @@ $ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     scroll-behavior: auto;
   }
 }
+
+:global(#projets) {
+  scroll-margin-top: 6rem;
+}

@@ -84,7 +84,7 @@ export function ProjectSlider({
   };
 
   return (
-    <section className={styles.slider} aria-roledescription="carrousel" aria-label={title}>
+    <section id="projets" className={styles.slider} aria-roledescription="carrousel" aria-label={title}>
       <div className={styles.head}>
         <div>
           <Text as="span" variant="label-strong-s" onBackground="brand-medium">
