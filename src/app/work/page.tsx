@@ -41,7 +41,14 @@ export default function Work() {
           ]),
         ]}
       />
-      <Projects title="Projets & réalisations" eyebrow="Portfolio" headingLevel="h1" />
+      <Projects
+        index="01"
+        label="Portfolio"
+        title="Projets &"
+        accent="réalisations."
+        headingLevel="h1"
+        showAllLink={false}
+      />
       <ContactCta title="Votre projet pourrait être le prochain" />
     </Column>
   );

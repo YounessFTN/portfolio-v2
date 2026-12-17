@@ -3,16 +3,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { baseURL, contact, saas } from "@/resources";
 import { breadcrumb, ids, webPage } from "@/resources/jsonld";
 import { pageMetadata } from "@/utils/metadata";
-import {
-  Button,
-  Column,
-  Heading,
-  Icon,
-  Line,
-  Row,
-  SmartLink,
-  Text,
-} from "@once-ui-system/core";
+import { Button, Column, Heading, Icon, Line, Row, SmartLink, Text } from "@once-ui-system/core";
+
+import { faq } from "@/resources/faq";
 
 export async function generateMetadata() {
   return pageMetadata({ title: saas.title, description: saas.description, path: saas.path });
@@ -76,22 +69,33 @@ const deliverables = [
 ];
 
 const stack = [
-  { name: "Next.js et React", why: "interfaces rapides et bien référencées, une base très répandue" },
+  {
+    name: "Next.js et React",
+    why: "interfaces rapides et bien référencées, une base très répandue",
+  },
   { name: "TypeScript", why: "moins de bugs et un code plus facile à faire évoluer" },
   { name: "Node.js et API REST", why: "la logique métier et les intégrations avec vos outils" },
-  { name: "Prisma et PostgreSQL", why: "une base de données relationnelle fiable et des migrations maîtrisées" },
+  {
+    name: "Prisma et PostgreSQL",
+    why: "une base de données relationnelle fiable et des migrations maîtrisées",
+  },
   { name: "Stripe", why: "paiements, abonnements et facturation conformes" },
-  { name: "Docker et Vercel", why: "des déploiements reproductibles et une mise en ligne sans friction" },
+  {
+    name: "Docker et Vercel",
+    why: "des déploiements reproductibles et une mise en ligne sans friction",
+  },
 ];
 
 const budgets = [
   {
     range: contact.budgets[0],
-    description: "Prototype cliquable, outil interne simple ou automatisation d'un processus existant.",
+    description:
+      "Prototype cliquable, outil interne simple ou automatisation d'un processus existant.",
   },
   {
     range: contact.budgets[1],
-    description: "MVP centré sur un parcours clé : comptes utilisateurs, une fonctionnalité cœur, paiement.",
+    description:
+      "MVP centré sur un parcours clé : comptes utilisateurs, une fonctionnalité cœur, paiement.",
   },
   {
     range: contact.budgets[2],
@@ -99,40 +103,8 @@ const budgets = [
   },
   {
     range: contact.budgets[3],
-    description: "Produit avancé : intégrations multiples, multi-entreprise, volumétrie importante.",
-  },
-];
-
-const faq = [
-  {
-    question: "Combien coûte la création d'un SaaS sur mesure ?",
-    answer:
-      "Tout dépend du périmètre. Un MVP centré sur un parcours clé démarre généralement entre 3 000 et 8 000 €, une première version complète se situe plutôt entre 8 000 et 20 000 €. Après l'appel découverte, vous recevez un devis détaillé par lot sous 48 h.",
-  },
-  {
-    question: "Combien de temps faut-il pour développer un MVP SaaS ?",
-    answer:
-      "Comptez quelques semaines pour un MVP bien cadré, et quelques mois pour un produit complet. Le développement avance par livraisons régulières : vous testez le produit sur un environnement de test bien avant la mise en ligne.",
-  },
-  {
-    question: "Qui est propriétaire du code et des données ?",
-    answer:
-      "Vous. Le dépôt de code, l'hébergement et la base de données sont créés à votre nom, ce qui vous laisse libre de faire évoluer le logiciel avec le prestataire de votre choix.",
-  },
-  {
-    question: "Pouvez-vous reprendre un projet existant ?",
-    answer:
-      "Oui. Je commence par un audit du code et de l'architecture pour identifier ce qui peut être conservé, puis je propose un plan de refonte ou d'évolution par étapes.",
-  },
-  {
-    question: "Travaillez-vous uniquement à Lyon ?",
-    answer:
-      "Je suis basé à Lyon et je peux vous rencontrer sur place, mais je suis des projets à distance partout en France. Les échanges se font en français, en anglais ou en italien.",
-  },
-  {
-    question: "Que se passe-t-il après la mise en ligne ?",
-    answer:
-      "Je reste disponible pour la maintenance (mises à jour, correctifs, surveillance) et pour faire évoluer le produit à partir des retours de vos utilisateurs.",
+    description:
+      "Produit avancé : intégrations multiples, multi-entreprise, volumétrie importante.",
   },
 ];
 
@@ -290,8 +262,8 @@ export default function CreationSaas() {
       <Column fillWidth gap="24">
         <SectionTitle>Une stack technique standard et reprenable</SectionTitle>
         <Text onBackground="neutral-weak">
-          J'utilise des technologies éprouvées et très répandues : n'importe quel développeur
-          pourra reprendre votre code demain.
+          J'utilise des technologies éprouvées et très répandues : n'importe quel développeur pourra
+          reprendre votre code demain.
         </Text>
         <Column fillWidth gap="12">
           {stack.map((item) => (
@@ -334,8 +306,8 @@ export default function CreationSaas() {
         <SectionTitle>Un exemple : Poukaves</SectionTitle>
         <Text onBackground="neutral-weak">
           Poukaves est une application full stack en ligne de signalement anonyme : formulaire
-          simplifié, catégorisation et statistiques interactives par catégorie et par zone. Elle
-          est construite avec Next.js et Prisma et déployée sur Vercel, la même stack que celle que
+          simplifié, catégorisation et statistiques interactives par catégorie et par zone. Elle est
+          construite avec Next.js et Prisma et déployée sur Vercel, la même stack que celle que
           j'utilise pour les SaaS de mes clients.
         </Text>
         <SmartLink href="/work/poukaves" suffixIcon="arrowRight">

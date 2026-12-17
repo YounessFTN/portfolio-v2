@@ -3,25 +3,37 @@ import { pageMetadata } from "@/utils/metadata";
 import { webPage } from "@/resources/jsonld";
 import { Column, Heading, Line, Row } from "@once-ui-system/core";
 import { home, routes } from "@/resources";
-import { ContactCta, Mailchimp } from "@/components";
+import { Mailchimp } from "@/components";
 import { Hero } from "@/components/home/Hero";
-import { Offers } from "@/components/home/Offers";
+import { LogoStrip } from "@/components/home/LogoStrip";
+import { Faq, FinalCta, Process, Services, Studio } from "@/components/home/Sections";
 import { Projects } from "@/components/work/Projects";
 import { Posts } from "@/components/blog/Posts";
 
 export async function generateMetadata() {
-  return pageMetadata({ title: home.title, description: home.description, path: home.path, image: home.image });
+  return pageMetadata({
+    title: home.title,
+    description: home.description,
+    path: home.path,
+    image: home.image,
+  });
 }
 
 export default function Home() {
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <Column maxWidth="l" gap="128" paddingY="12" horizontal="center" s={{ gap: "80" }}>
       <JsonLd
         nodes={[
-          webPage({ path: "/", name: home.title, description: home.description, image: home.image }),
+          webPage({
+            path: "/",
+            name: home.title,
+            description: home.description,
+            image: home.image,
+          }),
         ]}
       />
       <Hero />
+      <LogoStrip />
       {routes["/blog"] && (
         <Column fillWidth gap="24" marginBottom="l">
           <Row fillWidth paddingRight="64">
@@ -42,9 +54,12 @@ export default function Home() {
           </Row>
         </Column>
       )}
-      <Offers />
+      <Studio />
       <Projects />
-      <ContactCta />
+      <Services />
+      <Process />
+      <Faq />
+      <FinalCta />
       <Mailchimp />
     </Column>
   );
