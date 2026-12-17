@@ -1,27 +1,24 @@
 "use client";
 
-import {
-  Button,
-  Column,
-  IconButton,
-  Row,
-  Spinner,
-  Text,
-} from "@once-ui-system/core";
+import { Button, Column, Row, Spinner, Text } from "@once-ui-system/core";
 import { useCallback, useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-// Configure worker from unpkg CDN (more up-to-date than cdnjs)
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// Bundle the worker with the app instead of loading it from a CDN.
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
 
 interface PDFViewerProps {
   file: string;
   downloadName: string;
+  title?: string;
 }
 
-export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
+export default function PDFViewer({ file, downloadName, title = "Mon CV" }: PDFViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [pageWidth, setPageWidth] = useState<number>(800);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,21 +32,16 @@ export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
     }
   }, [file]);
 
-  const onDocumentLoadSuccess = useCallback(
-    ({ numPages }: { numPages: number }) => {
-      setNumPages(numPages);
-      setIsLoading(false);
-      setError(null);
-    },
-    [],
-  );
+  const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
+    setNumPages(numPages);
+    setIsLoading(false);
+    setError(null);
+  }, []);
 
   const onDocumentLoadError = useCallback((err: Error) => {
     console.error("Error loading PDF:", err);
     setIsLoading(false);
-    setError(
-      "Impossible de charger le fichier PDF. Vérifiez que le fichier existe.",
-    );
+    setError("Impossible de charger le fichier PDF. Vérifiez que le fichier existe.");
   }, []);
 
   useEffect(() => {
@@ -83,24 +75,14 @@ export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
         border="neutral-alpha-weak"
         style={{
           position: "sticky",
-          top: "80px",
+          top: "92px",
           zIndex: 10,
           backdropFilter: "blur(16px)",
         }}
       >
-        <Row gap="s" vertical="center">
-          <IconButton
-            href="/"
-            icon="arrowLeft"
-            variant="secondary"
-            size="m"
-            tooltip="Retour à l'accueil"
-            aria-label="Retour à l'accueil"
-          />
-          <Row hide s={{ hide: false }}>
-            <Button href="/" label="Accueil" variant="tertiary" size="s" />
-          </Row>
-        </Row>
+        <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: 500, letterSpacing: "-0.04em" }}>
+          {title}
+        </h1>
 
         <Row gap="s" vertical="center">
           {numPages > 0 && (
@@ -121,18 +103,14 @@ export default function PDFViewer({ file, downloadName }: PDFViewerProps) {
             label="Télécharger"
             prefixIcon="download"
             variant="primary"
-            size="s"
+            size="m"
+            data-border="rounded"
           />
         </Row>
       </Row>
 
       {/* PDF Container */}
-      <Column
-        fillWidth
-        horizontal="center"
-        padding="m"
-        style={{ minHeight: "500px" }}
-      >
+      <Column fillWidth horizontal="center" style={{ minHeight: "500px" }}>
         {(isLoading || !pdfUrl) && !error && (
           <Column
             fillWidth

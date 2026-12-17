@@ -1,16 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Button,
-  Chip,
-  Column,
-  Feedback,
-  Input,
-  Row,
-  Text,
-  Textarea,
-} from "@once-ui-system/core";
+import { Button, Chip, Column, Feedback, Input, Row, Text, Textarea } from "@once-ui-system/core";
 import { contact, person } from "@/resources";
 import styles from "./ContactForm.module.scss";
 
@@ -44,10 +35,7 @@ const ChoiceGroup = ({ label, options, value, onChange }: ChoiceGroupProps) => (
 export const ContactForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
   const [projectType, setProjectType] = useState("");
-  const [budget, setBudget] = useState("");
-  const [timeline, setTimeline] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -65,10 +53,7 @@ export const ContactForm = () => {
         body: JSON.stringify({
           name,
           email,
-          company,
           projectType,
-          budget,
-          timeline,
           message,
           website,
         }),
@@ -100,8 +85,8 @@ export const ContactForm = () => {
       >
         <Text variant="heading-strong-l">Merci {name.split(" ")[0]}, c'est bien reçu !</Text>
         <Text onBackground="neutral-weak" wrap="balance">
-          Je reviens vers vous à {email} ({contact.responseTime.toLowerCase()}). En
-          attendant, vous pouvez réserver directement un appel découverte.
+          Je reviens vers vous à {email} ({contact.responseTime.toLowerCase()}). En attendant, vous
+          pouvez réserver directement un appel découverte.
         </Text>
         {contact.calendar.display && (
           <Button
@@ -135,7 +120,7 @@ export const ContactForm = () => {
             id="contact-email"
             name="email"
             type="email"
-            label="Email professionnel"
+            label="Email"
             autoComplete="email"
             required
             maxLength={200}
@@ -143,41 +128,18 @@ export const ContactForm = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
         </Row>
-        <Input
-          id="contact-company"
-          name="company"
-          label="Entreprise / projet (optionnel)"
-          autoComplete="organization"
-          maxLength={160}
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-        />
-
         <ChoiceGroup
           label="Type de projet"
           options={contact.projectTypes}
           value={projectType}
           onChange={setProjectType}
         />
-        <ChoiceGroup
-          label="Budget estimé"
-          options={contact.budgets}
-          value={budget}
-          onChange={setBudget}
-        />
-        <ChoiceGroup
-          label="Délai souhaité"
-          options={contact.timelines}
-          value={timeline}
-          onChange={setTimeline}
-        />
 
         <Textarea
           id="contact-message"
           name="message"
-          label="Votre projet"
-          description="Le problème à résoudre, vos utilisateurs, les fonctionnalités clés, l'existant…"
-          lines={6}
+          label="Votre projet en quelques lignes"
+          lines={5}
           required
           minLength={20}
           maxLength={5000}

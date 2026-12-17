@@ -2,10 +2,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/utils/metadata";
 import { breadcrumb, webPage } from "@/resources/jsonld";
 import { getPosts } from "@/utils/utils";
-import { Column, Heading } from "@once-ui-system/core";
-import { baseURL, work } from "@/resources";
+import { Column } from "@once-ui-system/core";
+import { baseURL, contact, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
-import { ContactCta } from "@/components";
+import { ContactCta, PageHero } from "@/components";
 
 export async function generateMetadata() {
   return pageMetadata({ title: work.title, description: work.description, path: work.path });
@@ -13,7 +13,7 @@ export async function generateMetadata() {
 
 export default function Work() {
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <Column maxWidth="m" gap="80" s={{ gap: "64" }}>
       <JsonLd
         nodes={[
           webPage({
@@ -24,12 +24,14 @@ export default function Work() {
             extra: {
               mainEntity: {
                 "@type": "ItemList",
-                itemListElement: getPosts(["src", "app", "work", "projects"]).map((post, index) => ({
-                  "@type": "ListItem",
-                  position: index + 1,
-                  url: `${baseURL}${work.path}/${post.slug}`,
-                  name: post.metadata.title,
-                })),
+                itemListElement: getPosts(["src", "app", "work", "projects"]).map(
+                  (post, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    url: `${baseURL}${work.path}/${post.slug}`,
+                    name: post.metadata.title,
+                  }),
+                ),
               },
             },
           }),
@@ -39,10 +41,14 @@ export default function Work() {
           ]),
         ]}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        Projets & réalisations
-      </Heading>
-      <Projects />
+      <PageHero
+        label="Portfolio"
+        title="Projets &"
+        accent="réalisations."
+        description="SaaS, applications web et sites clients que j'ai conçus, développés et mis en ligne. Chaque fiche détaille le besoin, mon rôle et la stack."
+        actions={[{ label: "Démarrer un projet", href: contact.path }]}
+      />
+      <Projects layout="grid" showHead={false} title="Tous les projets" />
       <ContactCta title="Votre projet pourrait être le prochain" />
     </Column>
   );

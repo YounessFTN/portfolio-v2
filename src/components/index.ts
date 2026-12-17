@@ -9,3 +9,5 @@ export { ThemeToggle } from "@/components/ThemeToggle";
 export { CustomMDX } from "@/components/mdx";
 export { JsonLd } from "@/components/JsonLd";
 export { ContactCta } from "@/components/ContactCta";
+export { PageHero } from "@/components/PageHero";
+export { Reveal } from "@/components/Reveal";
