@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@once-ui-system/core";
 import { about, contact, saas } from "@/resources";
@@ -65,23 +66,38 @@ const services = [
   {
     title: "SaaS sur mesure",
     description:
-      "Abonnements Stripe, espaces clients, tableau de bord et back-office : un logiciel prêt à être commercialisé.",
+      "Abonnements Stripe, espaces clients, tableau de bord et back-office : un logiciel prêt à être commercialisé, pensé pour grandir avec vos utilisateurs.",
     tags: ["Next.js", "Stripe", "Multi-utilisateurs", "Back-office"],
     href: saas.path,
+    image: "/images/projects/rzner/01-cover.webp",
+    caption: "Rzner — webmail SaaS",
   },
   {
     title: "MVP pour tester votre idée",
     description:
-      "Un périmètre resserré sur le parcours clé, mis en ligne rapidement pour confronter l'idée à de vrais utilisateurs.",
+      "Un périmètre resserré sur le parcours clé, mis en ligne rapidement pour confronter l'idée à de vrais utilisateurs avant d'investir plus.",
     tags: ["Cadrage", "Prototype", "Mise en ligne", "Mesure"],
     href: contact.path,
+    image: "/images/projects/mcp-elementor/01-cover.webp",
+    caption: "Elementor MCP — lancé en MVP",
   },
   {
     title: "Applications web métier",
     description:
-      "Outils internes, automatisations et intégrations pour remplacer les tableurs et les tâches répétitives.",
+      "Outils internes, automatisations et intégrations pour remplacer les tableurs et les tâches répétitives de votre équipe.",
     tags: ["Outils internes", "n8n", "API", "Intégrations"],
     href: contact.path,
+    image: "/images/projects/qoul/02-clients-pilotage.webp",
+    caption: "Qoul — pilotage restaurateurs",
+  },
+  {
+    title: "Suivi et évolutions",
+    description:
+      "Après la mise en ligne : corrections, nouvelles fonctionnalités et suivi des erreurs, à partir des retours de vos utilisateurs.",
+    tags: ["Maintenance", "Monitoring", "Évolutions", "Hébergement"],
+    href: contact.path,
+    image: "/images/projects/sabriom/01-cover.webp",
+    caption: "Sabriom — évolutions continues",
   },
 ];
 
@@ -97,19 +113,35 @@ export const Services = () => (
     />
     <ol className={styles.services}>
       {services.map((service, index) => (
-        <li key={service.title}>
+        <li
+          key={service.title}
+          className={styles.serviceItem}
+          style={{ "--stack-index": index } as React.CSSProperties}
+        >
           <Link href={service.href} className={styles.service}>
-            <span className={styles.serviceIndex}>({String(index + 1).padStart(2, "0")})</span>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-            <ul className={styles.tags}>
-              {service.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-            <span className={styles.serviceArrow} aria-hidden="true">
-              <Icon name="arrowUpRight" size="s" />
-            </span>
+            <div className={styles.serviceMedia}>
+              <Image
+                src={service.image}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                className={styles.serviceImage}
+              />
+              <span className={styles.serviceCaption}>{service.caption}</span>
+            </div>
+            <div className={styles.serviceBody}>
+              <span className={styles.serviceIndex}>({String(index + 1).padStart(2, "0")})</span>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <ul className={styles.tags}>
+                {service.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+              <span className={styles.serviceArrow} aria-hidden="true">
+                <Icon name="arrowUpRight" size="s" />
+              </span>
+            </div>
           </Link>
         </li>
       ))}

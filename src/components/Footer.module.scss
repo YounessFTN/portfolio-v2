@@ -1,7 +1,152 @@
 @use "./breakpoints.scss" as breakpoints;
 
-@media (max-width: breakpoints.$s) {
-    .mobile {
-        text-align: center;
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+.footer {
+  width: 100%;
+  padding: clamp(4rem, 8vw, 7.5rem) var(--static-space-24) 0;
+  color: var(--neutral-on-background-strong);
+
+  @include breakpoints.s {
+    padding-inline: var(--static-space-16);
+  }
+}
+
+.inner {
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 3rem;
+
+  @include breakpoints.m {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+
+  p {
+    margin: 0;
+    max-width: 24rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--neutral-on-background-medium);
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+  border-radius: 999px;
+  background: var(--neutral-on-background-strong);
+  color: var(--page-background) !important;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #fff;
+    transition: transform 400ms $ease-out-expo;
+  }
+
+  &:hover span {
+    transform: rotate(45deg);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+
+  @include breakpoints.s {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--neutral-on-background-strong) !important;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: opacity 200ms ease;
+
+    &:hover {
+      opacity: 0.55;
     }
+  }
+}
+
+.columnTitle {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-on-background-weak);
+}
+
+/* Giant wordmark spanning the whole width, like Arcline's. */
+.wordmark {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  font-family: var(--font-heading);
+  font-size: min(28vw, 25rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  padding-bottom: 0.1em;
+  margin-inline: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--neutral-on-background-strong);
+  user-select: none;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--neutral-alpha-medium);
+  font-size: 0.875rem;
+  color: var(--neutral-on-background-weak);
+}
+
+.mobileSpacer {
+  display: none;
+
+  @include breakpoints.s {
+    display: block;
+    height: 5rem;
+  }
 }
