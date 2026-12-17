@@ -1,74 +1,77 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@once-ui-system/core";
-import { contact, person } from "@/resources";
+import { about, contact, person, saas, work } from "@/resources";
+import { HeroThemeButton } from "./HeroThemeButton";
 import styles from "./Hero.module.scss";
+
+const nav = [
+  { label: "Projets", href: work.path },
+  { label: "À propos", href: about.path },
+  { label: "Services", href: saas.path },
+  { label: "Contact", href: contact.path },
+];
 
 export const Hero = () => (
   <section className={styles.hero} aria-labelledby="hero-title">
     <span className={styles.watermark} aria-hidden="true">
-      SaaS
+      dev
     </span>
 
-    <div className={styles.inner}>
-      <div className={styles.copy}>
-        <p className={styles.eyebrow}>
-          Développeur full stack <span aria-hidden="true">|</span> Freelance à Lyon
-        </p>
-
-        <h1 id="hero-title" className={styles.title}>
-          Votre SaaS, de l'idée
-          <span className={styles.titleAccent}> à la mise en ligne.</span>
-        </h1>
-
-        <div className={styles.bottom}>
-          <p className={styles.lede}>
-            Je suis {person.firstName}. Je conçois et développe des SaaS, des MVP et des applications
-            web sur mesure, simples, rapides et prêts à vendre.
-          </p>
-          <div className={styles.actions}>
-            <Link href={contact.path} className={styles.primary}>
-              Démarrer un projet
-            </Link>
-            <Link href="#projets" className={styles.secondary}>
-              Voir mes projets <Icon name="arrowRight" size="s" />
-            </Link>
-          </div>
-        </div>
+    <nav className={styles.nav} aria-label="Navigation principale">
+      <Link href="/" className={styles.logo} aria-label={`${person.name}, accueil`}>
+        <svg viewBox="0 0 48 32" aria-hidden="true">
+          <path d="M16 2h10L12 30H2zM36 2h10L32 30H22z" />
+        </svg>
+      </Link>
+      <span className={styles.navDivider} aria-hidden="true" />
+      <ul className={styles.navLinks}>
+        {nav.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href}>{item.label}</Link>
+          </li>
+        ))}
+      </ul>
+      <div className={styles.navActions}>
+        <a href="/images/CV-Youness-Fatine.pdf" download className={styles.cv}>
+          <Icon name="download" size="s" />
+          Télécharger le CV
+        </a>
+        <HeroThemeButton className={styles.themeButton} />
       </div>
+    </nav>
 
-      <div className={styles.portrait}>
-        <Image
-          src="/images/youness-detoure.webp"
-          alt={`${person.name}, développeur full stack freelance`}
-          width={750}
-          height={730}
-          sizes="(max-width: 768px) 90vw, 640px"
-          priority
-        />
+    <div className={styles.content}>
+      <p className={styles.eyebrow}>
+        Développeur Full Stack <span aria-hidden="true">|</span> Freelance à Lyon
+      </p>
 
-        <Link href="/work/rzner" className={styles.featured}>
-          <span className={styles.featuredThumb}>
-            <Image
-              src="/images/projects/rzner/01-cover.webp"
-              alt=""
-              width={1920}
-              height={1440}
-              sizes="96px"
-            />
-          </span>
-          <span className={styles.featuredText}>
-            <span className={styles.featuredLabel}>
-              <span className={styles.liveDot} aria-hidden="true" />
-              Projet à la une
-            </span>
-            <strong>Rzner</strong>
-            <span>Le webmail pro sur votre domaine</span>
-          </span>
-          <Icon name="arrowUpRight" size="s" />
+      <h1 id="hero-title" className={styles.title}>
+        Vos idées,
+        <span className={styles.titleAccent}>mises en ligne.</span>
+      </h1>
+
+      <div className={styles.bottom}>
+        <p className={styles.lede}>
+          Je conçois et développe des SaaS, des MVP et des applications web sur mesure, simples,
+          rapides et prêts à vendre.
+        </p>
+        <Link href="#projets" className={styles.more}>
+          Voir mes projets
+          <Icon name="arrowRight" size="m" />
         </Link>
       </div>
     </div>
+
+    <Image
+      src="/images/youness-portrait-laptop.webp"
+      alt={`${person.name}, développeur full stack freelance, au travail sur son ordinateur`}
+      width={1400}
+      height={1425}
+      sizes="(max-width: 1024px) 100vw, 60vw"
+      priority
+      className={styles.portrait}
+    />
 
     <Link href="#projets" className={`${styles.rail} ${styles.railLeft}`}>
       <span>Défiler</span>

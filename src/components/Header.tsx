@@ -44,11 +44,26 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const isHome = pathname === "/";
+  const [pastHero, setPastHero] = useState(false);
+
+  // On the home page the hero has its own navigation: the floating header
+  // only appears once the hero has been scrolled past.
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
+  const hidden = isHome && !pastHero ? styles.hidden : undefined;
 
   return (
     <>
-      <Fade s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
+      <Fade className={hidden} s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
       <Fade
+        className={hidden}
         hide
         s={{ hide: false }}
         fillWidth
@@ -60,7 +75,7 @@ export const Header = () => {
       />
       <Row
         fitHeight
-        className={styles.position}
+        className={`${styles.position} ${styles.reveal} ${hidden ?? ""}`}
         position="sticky"
         as="header"
         zIndex={9}

@@ -2,6 +2,7 @@ import { IconType } from "react-icons";
 
 import {
   HiArrowLeft,
+  HiArrowDownTray,
   HiArrowRight,
   HiArrowTopRightOnSquare,
   HiArrowUpRight,
@@ -79,6 +80,7 @@ import {
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
   arrowLeft: HiArrowLeft,
+  download: HiArrowDownTray,
   arrowRight: HiArrowRight,
   email: HiEnvelope,
   globe: HiOutlineGlobeAsiaAustralia,

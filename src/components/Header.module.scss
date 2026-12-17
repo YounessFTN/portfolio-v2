@@ -19,3 +19,12 @@
         bottom: 0;
     }
 }
+.reveal {
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.5rem);
+}
