@@ -1,26 +1,22 @@
+import { PageHero } from "@/components";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/utils/metadata";
 import { breadcrumb, ids, webPage } from "@/resources/jsonld";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { contact, person } from "@/resources";
-import {
-  Button,
-  Column,
-  Heading,
-  Icon,
-  Line,
-  RevealFx,
-  Row,
-  Text,
-} from "@once-ui-system/core";
+import { Button, Column, Heading, Icon, Line, RevealFx, Row, Text } from "@once-ui-system/core";
 
 export async function generateMetadata() {
-  return pageMetadata({ title: contact.title, description: contact.description, path: contact.path });
+  return pageMetadata({
+    title: contact.title,
+    description: contact.description,
+    path: contact.path,
+  });
 }
 
 export default function Contact() {
   return (
-    <Column maxWidth="m" fillWidth gap="xl" paddingY="12">
+    <Column maxWidth="m" fillWidth gap="xl" paddingBottom="12">
       <JsonLd
         nodes={[
           webPage({
@@ -37,20 +33,7 @@ export default function Contact() {
         ]}
       />
 
-      <Column fillWidth horizontal="center" align="center" gap="m">
-        <RevealFx translateY="4" fillWidth horizontal="center">
-          <Heading as="h1" wrap="balance" variant="display-strong-l">
-            {contact.headline}
-          </Heading>
-        </RevealFx>
-        <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center">
-          <Column maxWidth="s">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-l">
-              {contact.subline}
-            </Text>
-          </Column>
-        </RevealFx>
-      </Column>
+      <PageHero label="Contact" title={contact.headline} description={contact.subline} />
 
       <RevealFx translateY="16" delay={0.4}>
         <Row fillWidth gap="40" s={{ direction: "column" }}>
@@ -82,8 +65,8 @@ export default function Contact() {
                   <Text variant="heading-strong-s">Vous préférez en parler ?</Text>
                 </Row>
                 <Text variant="body-default-s" onBackground="neutral-weak">
-                  Réservez un appel découverte gratuit d'une heure pour présenter votre
-                  projet de vive voix.
+                  Réservez un appel découverte gratuit d'une heure pour présenter votre projet de
+                  vive voix.
                 </Text>
                 <Button
                   href={contact.calendar.link}

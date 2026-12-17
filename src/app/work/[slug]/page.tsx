@@ -1,26 +1,13 @@
 import { notFound } from "next/navigation";
 import { getPosts } from "@/utils/utils";
-import {
-  AvatarGroup,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  Media,
-  Text,
-  SmartLink,
-  Row,
-  Avatar,
-  Line,
-} from "@once-ui-system/core";
+import { Column, Media } from "@once-ui-system/core";
 import { baseURL, work } from "@/resources";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, project, webPage } from "@/resources/jsonld";
 import { pageMetadata } from "@/utils/metadata";
-import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX, ContactCta } from "@/components";
+import { ScrollToHash, CustomMDX, ContactCta, PageHero } from "@/components";
 import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
+import { Projects, splitTitle } from "@/components/work/Projects";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -70,10 +57,7 @@ export default async function Project({
     notFound();
   }
 
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+  const { name, subtitle, stack } = splitTitle(post.metadata.title);
 
   return (
     <Column as="section" maxWidth="m" horizontal="center" gap="l">
@@ -101,46 +85,39 @@ export default async function Project({
           ]),
         ]}
       />
-      <Column maxWidth="s" gap="16" horizontal="center" align="center">
-        <SmartLink href="/work">
-          <Text variant="label-strong-m">Projets</Text>
-        </SmartLink>
-        <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-        </Text>
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
-      </Column>
-      <Row marginBottom="32" horizontal="center">
-        <Row gap="16" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="s" />}
-          <Text variant="label-default-m" onBackground="brand-weak">
-            {post.metadata.team?.map((member, idx) => (
-              <span key={idx}>
-                {idx > 0 && (
-                  <Text as="span" onBackground="neutral-weak">
-                    ,{" "}
-                  </Text>
-                )}
-                <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
-              </span>
-            ))}
-          </Text>
-        </Row>
-      </Row>
+      <PageHero
+        label={`Projet${post.metadata.publishedAt ? ` · ${new Date(post.metadata.publishedAt).getFullYear()}` : ""}`}
+        title={name}
+        accent={subtitle ? `${subtitle}.` : undefined}
+        description={stack ? `Stack : ${stack}` : undefined}
+        actions={[
+          ...(post.metadata.link ? [{ label: "Voir le site", href: post.metadata.link }] : []),
+          { label: "Tous les projets", href: work.path, variant: "secondary" as const },
+        ]}
+      />
       {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" alt={`Aperçu du projet ${post.metadata.title}`} src={post.metadata.images[0]} />
+        <Media
+          priority
+          aspectRatio="16 / 9"
+          radius="m"
+          alt={`Aperçu du projet ${post.metadata.title}`}
+          src={post.metadata.images[0]}
+        />
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
-      <ContactCta title="Un projet similaire en tête ?" />
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
-        <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Autres projets
-        </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
+      <Column fillWidth marginTop="40">
+        <Projects
+          exclude={[post.slug]}
+          range={[2]}
+          index="02"
+          label="Autres projets"
+          title="D'autres projets"
+          accent="en production."
+        />
       </Column>
+      <ContactCta title="Un projet similaire en tête ?" />
       <ScrollToHash />
     </Column>
   );

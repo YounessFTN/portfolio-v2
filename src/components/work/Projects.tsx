@@ -13,7 +13,7 @@ interface ProjectsProps {
 }
 
 /** Splits "Rzner : webmail SaaS…" into a short name and a subtitle. */
-function splitTitle(title: string) {
+export function splitTitle(title: string) {
   const stack = title.match(/\(([^)]*)\)\s*$/)?.[1] ?? "";
   const match = title.match(/^(.+?)\s+[:—–-]\s+(.+)$/);
   if (!match) return { name: title, subtitle: "", stack };

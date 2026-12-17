@@ -1,0 +1,170 @@
+@use "./breakpoints.scss" as breakpoints;
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$sky: #5fb4ff;
+
+/* Same blue card as the home hero, pulled up under the floating nav. */
+.hero {
+  --inset: 0.75rem;
+  // Cancels the layout spacing above the page content (spacers + paddings).
+  --offset: 144px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(100vw - 2 * var(--inset));
+  margin: calc(-1 * var(--offset) + var(--inset)) calc(50% - 50vw + var(--inset)) 0;
+  border-radius: 1.75rem;
+  color: #fff;
+  background:
+    radial-gradient(55% 80% at 78% 70%, #4ea7f2 0%, rgb(78 167 242 / 0) 70%),
+    radial-gradient(70% 70% at 0% 0%, #0a2c66 0%, rgb(10 44 102 / 0) 70%),
+    linear-gradient(135deg, #0c3a80 0%, #1660c2 50%, #2a83de 100%);
+
+  @include breakpoints.m {
+    --offset: 128px;
+  }
+
+  @include breakpoints.s {
+    --inset: 0.5rem;
+    --offset: 96px;
+    border-radius: 1.25rem;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 2.5rem 4rem;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: clamp(8rem, 14vh, 10rem) clamp(1.25rem, 6vw, 6rem) clamp(3rem, 7vh, 5rem);
+
+  .withAside & {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    @include breakpoints.m {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @include breakpoints.s {
+    padding-top: 7rem;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 52rem;
+  animation: rise 900ms $ease-out-expo both;
+}
+
+.label {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.accent {
+  color: $sky;
+}
+
+.description {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.85);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.primary {
+  padding: 0 0.3125rem 0 1.375rem;
+  background: #fff;
+  color: #0a2c66 !important;
+
+  &:hover {
+    background: #e6efff;
+
+    .arrow {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 999px;
+  background: #2f5bff;
+  color: #fff;
+  transition: transform 400ms $ease-out-expo;
+}
+
+.secondary {
+  padding: 0 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  color: #fff !important;
+
+  &:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
+}
+
+.aside {
+  animation: rise 1100ms $ease-out-expo 150ms both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text,
+  .aside {
+    animation: none;
+  }
+}

@@ -242,14 +242,21 @@ export const Faq = () => (
 
 /* (06) — Contact -------------------------------------------------------- */
 
-export const FinalCta = () => (
+type FinalCtaProps = {
+  label?: string;
+  title?: string;
+  description?: string;
+};
+
+export const FinalCta = ({
+  label = "(06) — Parlons-en",
+  title = "Prêt à lancer un produit dont on se souvient ?",
+  description = "Réservez un appel gratuit d'une heure : vous repartez avec un plan clair, même si nous ne travaillons pas ensemble.",
+}: FinalCtaProps) => (
   <section className={styles.cta} aria-labelledby="cta-title">
-    <span className={styles.label}>(06) — Parlons-en</span>
-    <h2 id="cta-title">Prêt à lancer un produit dont on se souvient ?</h2>
-    <p>
-      Réservez un appel gratuit d'une heure : vous repartez avec un plan clair, même si nous ne
-      travaillons pas ensemble.
-    </p>
+    <span className={styles.label}>{label}</span>
+    <h2 id="cta-title">{title}</h2>
+    <p>{description}</p>
     <div className={styles.ctaActions}>
       <a href={contact.calendar.link} className={styles.ctaPrimary}>
         Réserver un appel gratuit

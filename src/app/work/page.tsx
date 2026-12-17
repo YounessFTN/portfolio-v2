@@ -3,9 +3,9 @@ import { pageMetadata } from "@/utils/metadata";
 import { breadcrumb, webPage } from "@/resources/jsonld";
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
-import { baseURL, work } from "@/resources";
+import { baseURL, contact, work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
-import { ContactCta } from "@/components";
+import { ContactCta, PageHero } from "@/components";
 
 export async function generateMetadata() {
   return pageMetadata({ title: work.title, description: work.description, path: work.path });
@@ -13,7 +13,7 @@ export async function generateMetadata() {
 
 export default function Work() {
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <Column maxWidth="m" gap="80" s={{ gap: "64" }}>
       <JsonLd
         nodes={[
           webPage({
@@ -41,12 +41,19 @@ export default function Work() {
           ]),
         ]}
       />
-      <Projects
-        index="01"
+      <PageHero
         label="Portfolio"
         title="Projets &"
         accent="réalisations."
-        headingLevel="h1"
+        description="SaaS, applications web et sites clients que j'ai conçus, développés et mis en ligne. Chaque fiche détaille le besoin, mon rôle et la stack."
+        actions={[{ label: "Démarrer un projet", href: contact.path }]}
+      />
+      <Projects
+        index="01"
+        label="Tous les projets"
+        title="Du plus récent"
+        accent="au plus ancien."
+        headingLevel="h2"
         showAllLink={false}
       />
       <ContactCta title="Votre projet pourrait être le prochain" />

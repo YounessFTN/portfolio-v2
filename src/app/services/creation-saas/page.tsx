@@ -1,4 +1,4 @@
-import { ContactCta } from "@/components";
+import { ContactCta, PageHero } from "@/components";
 import { JsonLd } from "@/components/JsonLd";
 import { baseURL, contact, saas } from "@/resources";
 import { breadcrumb, ids, webPage } from "@/resources/jsonld";
@@ -116,7 +116,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 
 export default function CreationSaas() {
   return (
-    <Column maxWidth="m" fillWidth gap="64" paddingY="12">
+    <Column maxWidth="m" fillWidth gap="64" paddingBottom="12">
       <JsonLd
         nodes={[
           webPage({
@@ -145,32 +145,21 @@ export default function CreationSaas() {
         ]}
       />
 
-      <Column fillWidth horizontal="center" align="center" gap="m">
-        <Heading as="h1" wrap="balance" variant="display-strong-l">
-          Création de logiciel SaaS sur mesure, par un développeur freelance à Lyon
-        </Heading>
-        <Column maxWidth="s">
-          <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-l">
-            Vous avez une idée de SaaS ou un outil métier à remplacer ? Je conçois et développe
-            votre logiciel de A à Z (comptes utilisateurs, abonnements, tableau de bord,
-            back-office), avec des livraisons régulières que vous validez à chaque étape.
-          </Text>
-        </Column>
-        <Row gap="12" wrap horizontal="center" paddingTop="12">
-          <Button href={contact.path} data-border="rounded" arrowIcon size="l">
-            Démarrer un projet
-          </Button>
-          <Button
-            href={contact.calendar.link}
-            variant="secondary"
-            data-border="rounded"
-            prefixIcon="calendar"
-            size="l"
-          >
-            Réserver un appel d'une heure
-          </Button>
-        </Row>
-      </Column>
+      <PageHero
+        label="Services · Création de SaaS"
+        title="Création de logiciel SaaS sur mesure,"
+        accent="par un développeur freelance à Lyon."
+        description="Vous avez une idée de SaaS ou un outil métier à remplacer ? Je conçois et développe votre logiciel de A à Z (comptes utilisateurs, abonnements, tableau de bord, back-office), avec des livraisons régulières que vous validez à chaque étape."
+        actions={[
+          { label: "Démarrer un projet", href: contact.path },
+          {
+            label: "Réserver un appel d'une heure",
+            href: contact.calendar.link,
+            variant: "secondary",
+            icon: "calendar",
+          },
+        ]}
+      />
 
       <Column fillWidth gap="24">
         <SectionTitle>SaaS existant ou logiciel sur mesure : lequel choisir ?</SectionTitle>

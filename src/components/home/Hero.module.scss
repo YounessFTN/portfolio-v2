@@ -9,12 +9,15 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  // Rounded card with a thin margin around it, as on Arcline.
+  --hero-inset: 0.75rem;
+  width: calc(100vw - 2 * var(--hero-inset));
+  margin-inline: calc(50% - 50vw + var(--hero-inset));
+  border-radius: 1.75rem;
   // Cancels the layout's top spacing (spacer, sticky header slot, paddings)
   // so the panel starts at the very top of the page.
   --hero-offset: 156px;
-  margin-top: calc(-1 * var(--hero-offset));
+  margin-top: calc(-1 * var(--hero-offset) + var(--hero-inset));
 
   @include breakpoints.m {
     --hero-offset: 140px;
@@ -22,8 +25,10 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
 
   @include breakpoints.s {
     --hero-offset: 108.75px;
+    --hero-inset: 0.5rem;
+    border-radius: 1.25rem;
   }
-  min-height: max(40rem, min(100svh, 62rem));
+  min-height: max(40rem, min(calc(100svh - 2 * var(--hero-inset)), 62rem));
   display: flex;
   flex-direction: column;
   color: #fff;
