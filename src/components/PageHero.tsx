@@ -24,7 +24,7 @@ type PageHeroProps = {
 const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
 
 /**
- * Blue rounded card at the top of inner pages, in the style of the home hero,
+ * Sober header at the top of inner pages, in the style of the home sections,
  * so every page opens the same way under the floating navigation.
  */
 export const PageHero = ({

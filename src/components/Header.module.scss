@@ -22,9 +22,9 @@ $blue: #2f5bff;
   position: relative;
   border-radius: 2rem;
   // Apple-style frosted glass: heavy blur + saturation over a thin tint.
-  background: linear-gradient(180deg, rgb(22 24 34 / 0.55), rgb(40 43 54 / 0.45));
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: linear-gradient(180deg, rgb(20 22 32 / 0.58), rgb(38 41 52 / 0.5));
+  backdrop-filter: blur(50px) saturate(210%);
+  -webkit-backdrop-filter: blur(50px) saturate(210%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.14),
     inset 0 0 0 1px rgb(255 255 255 / 0.08),

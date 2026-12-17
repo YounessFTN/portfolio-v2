@@ -10,6 +10,8 @@ interface ProjectsProps {
   accent?: string;
   headingLevel?: "h1" | "h2";
   showAllLink?: boolean;
+  layout?: "slider" | "grid";
+  showHead?: boolean;
 }
 
 /** Splits "Rzner : webmail SaaS…" into a short name and a subtitle. */

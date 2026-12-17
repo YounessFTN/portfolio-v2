@@ -101,10 +101,10 @@ const services = [
   },
 ];
 
-export const Services = () => (
+export const Services = ({ index = "03" }: { index?: string }) => (
   <section className={`${styles.section} ${styles.dark}`} aria-labelledby="services-title">
     <SectionHead
-      index="03"
+      index={index}
       label="Services"
       title="Tout pour lancer votre produit"
       accent="en toute confiance."
@@ -178,10 +178,10 @@ const steps = [
   },
 ];
 
-export const Process = () => (
+export const Process = ({ index = "04" }: { index?: string }) => (
   <section className={styles.section} aria-labelledby="process-title">
     <SectionHead
-      index="04"
+      index={index}
       label="Méthode"
       title="Du premier appel"
       accent="à la mise en ligne."
@@ -212,11 +212,11 @@ export const Process = () => (
 
 /* (05) — FAQ ------------------------------------------------------------ */
 
-export const Faq = () => (
+export const Faq = ({ index = "05" }: { index?: string }) => (
   <section className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title">
     <div className={styles.faqIntro}>
       <SectionHead
-        index="05"
+        index={index}
         label="FAQ"
         title="Vos questions,"
         accent="mes réponses."

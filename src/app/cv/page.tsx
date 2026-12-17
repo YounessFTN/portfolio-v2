@@ -4,7 +4,6 @@ import { breadcrumb, ids, webPage } from "@/resources/jsonld";
 import CVContent from "@/components/cv/CVContent";
 import { cv } from "@/resources";
 import { Column } from "@once-ui-system/core";
-import { PageHero } from "@/components";
 
 export async function generateMetadata() {
   return pageMetadata({ title: cv.title, description: cv.description, path: cv.path });
@@ -29,14 +28,7 @@ export default function CVPage() {
         ]}
       />
 
-      <PageHero
-        label="CV"
-        title="Mon parcours,"
-        accent="en une page."
-        description="Consultez et téléchargez mon CV : expériences, formation et compétences techniques."
-        actions={[{ label: "Télécharger le CV", href: cv.file, icon: "download" }]}
-      />
-      <Column fillWidth height="40" />
+      <Column fillWidth height="24" />
 
       <CVContent file={cv.file} downloadName={cv.downloadName} />
     </Column>

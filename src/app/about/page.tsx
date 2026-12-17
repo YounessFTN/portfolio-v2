@@ -1,11 +1,10 @@
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/utils/metadata";
 import { breadcrumb, ids, webPage } from "@/resources/jsonld";
-import TableOfContents from "@/components/about/TableOfContents";
-import { ContactCta, PageHero } from "@/components";
+import { ContactCta } from "@/components";
 import styles from "@/components/about/about.module.scss";
 import { about, person, social } from "@/resources";
-import { Column, Heading, Media, Row, Tag, Text } from "@once-ui-system/core";
+import { Column, Heading, Icon, Media, Row, Tag, Text } from "@once-ui-system/core";
 import React from "react";
 import Image from "next/image";
 
@@ -14,28 +13,6 @@ export async function generateMetadata() {
 }
 
 export default function About() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.work.title,
-      display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-  ];
   return (
     <Column maxWidth="m">
       <JsonLd
@@ -53,53 +30,56 @@ export default function About() {
           ]),
         ]}
       />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <PageHero
-        label="À propos"
-        title={person.name}
-        accent={`${person.role}.`}
-        description="Développeur freelance basé à Lyon, je conçois et mets en ligne des SaaS, des MVP et des applications web sur mesure."
-        actions={[
-          ...(about.calendar.display
-            ? [{ label: "Réserver un appel découverte", href: about.calendar.link }]
-            : []),
-          ...social
-            .filter((item) => item.essential && item.link && item.name !== "Resume")
-            .map((item) => ({
-              label: item.name,
-              href: item.link,
-              icon: item.icon,
-              variant: "secondary" as const,
-            })),
-        ]}
-        aside={
-          about.avatar.display ? (
-            <div className={styles.portrait}>
-              <Image src={person.avatar} alt={person.name} width={240} height={240} priority />
-              {person.languages && person.languages.length > 0 && (
-                <ul>
-                  {person.languages.map((language) => (
-                    <li key={language}>{language}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : undefined
-        }
-      />
-      <Row fillWidth s={{ direction: "column" }} horizontal="center" paddingTop="64">
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
+      <div className={styles.layout}>
+        {/* Left: who I am, stays in view while the story scrolls. */}
+        <aside className={styles.profile}>
+          {about.avatar.display && (
+            <Image
+              src={person.avatar}
+              alt={person.name}
+              width={480}
+              height={480}
+              priority
+              className={styles.photo}
+            />
+          )}
+          <span className={styles.kicker}>(—) À propos</span>
+          <h1 className={styles.name}>{person.name}</h1>
+          <p className={styles.role}>{person.role} · Freelance à Lyon</p>
+          {person.languages && person.languages.length > 0 && (
+            <ul className={styles.languages}>
+              {person.languages.map((language) => (
+                <li key={language}>{language}</li>
+              ))}
+            </ul>
+          )}
+          <div className={styles.links}>
+            {about.calendar.display && (
+              <a href={about.calendar.link} className={styles.call}>
+                Réserver un appel
+                <span aria-hidden="true">
+                  <Icon name="arrowUpRight" size="xs" />
+                </span>
+              </a>
+            )}
+            {social
+              .filter((item) => item.essential && item.link && item.name !== "Resume")
+              .map((item) => (
+                <a
+                  key={item.name}
+                  href={item.link}
+                  className={styles.social}
+                  aria-label={item.name}
+                  {...(item.link.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <Icon name={item.icon} size="s" />
+                </a>
+              ))}
+          </div>
+        </aside>
+
+        {/* Right: the story, scrolls normally. */}
+        <Column className={styles.content} fillWidth>
           {about.intro.display && (
             <Column
               id={about.intro.title}
@@ -246,7 +226,7 @@ export default function About() {
             </>
           )}
         </Column>
-      </Row>
+      </div>
       <ContactCta title="Travaillons ensemble" />
     </Column>
   );

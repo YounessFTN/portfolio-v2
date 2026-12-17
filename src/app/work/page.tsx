@@ -48,14 +48,7 @@ export default function Work() {
         description="SaaS, applications web et sites clients que j'ai conçus, développés et mis en ligne. Chaque fiche détaille le besoin, mon rôle et la stack."
         actions={[{ label: "Démarrer un projet", href: contact.path }]}
       />
-      <Projects
-        index="01"
-        label="Tous les projets"
-        title="Du plus récent"
-        accent="au plus ancien."
-        headingLevel="h2"
-        showAllLink={false}
-      />
+      <Projects layout="grid" showHead={false} title="Tous les projets" />
       <ContactCta title="Votre projet pourrait être le prochain" />
     </Column>
   );

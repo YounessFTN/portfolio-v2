@@ -1,0 +1,130 @@
+@use "../../components/breakpoints.scss" as breakpoints;
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$blue: #2f5bff;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-top: clamp(1.5rem, 5vh, 3.5rem);
+  animation: rise 800ms $ease-out-expo both;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 1.7rem + 2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--neutral-on-background-weak);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1.5rem;
+  align-items: start;
+
+  @include breakpoints.m {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.formCard {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--neutral-alpha-weak);
+  border-radius: 1.5rem;
+  background: var(--surface-background);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(140deg, #0c3a80 0%, #1660c2 60%, #2a83de 100%);
+  color: #fff !important;
+  text-decoration: none;
+
+  &:hover .callArrow {
+    transform: rotate(45deg);
+  }
+}
+
+.callText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  strong {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  span {
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+}
+
+.callArrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: $blue;
+  transition: transform 400ms $ease-out-expo;
+}
+
+.mail {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--neutral-alpha-weak);
+  border-radius: 1.5rem;
+  color: var(--neutral-on-background-strong) !important;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

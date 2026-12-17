@@ -108,6 +108,32 @@ $accent: #2563eb;
   }
 }
 
+/* Grid layout (page Projets): big cards, two per row. */
+.gridLayout {
+  width: min(88rem, calc(100vw - 3rem));
+  align-self: center;
+  padding-inline: 0;
+
+  @include breakpoints.s {
+    width: 100%;
+    padding-inline: var(--static-space-4);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 4.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoints.s {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
 .slide {
   flex: 0 0 calc((100% - 1.25rem) / 2);
   scroll-snap-align: start;

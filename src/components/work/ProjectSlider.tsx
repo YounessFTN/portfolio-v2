@@ -27,6 +27,9 @@ interface ProjectSliderProps {
   accent?: string;
   headingLevel?: "h1" | "h2";
   showAllLink?: boolean;
+  /** "grid": every project, two per row, no carousel (used on /work). */
+  layout?: "slider" | "grid";
+  showHead?: boolean;
 }
 
 export function ProjectSlider({
@@ -37,7 +40,10 @@ export function ProjectSlider({
   accent = "en production.",
   headingLevel = "h2",
   showAllLink = true,
+  layout = "slider",
+  showHead = true,
 }: ProjectSliderProps) {
+  const isGrid = layout === "grid";
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
@@ -94,56 +100,65 @@ export function ProjectSlider({
   return (
     <section
       id="projets"
-      className={styles.slider}
-      aria-roledescription="carrousel"
+      className={`${styles.slider} ${isGrid ? styles.gridLayout : ""}`}
+      aria-roledescription={isGrid ? undefined : "carrousel"}
       aria-label={title}
     >
-      <SectionHead
-        index={index}
-        label={label}
-        title={title}
-        accent={accent}
-        as={headingLevel}
-        action={
-          <div className={styles.controls}>
-            {showAllLink && (
-              <Link href="/work" className={styles.all}>
-                Voir tous les projets
-                <span>
-                  <Icon name="arrowUpRight" size="xs" />
-                </span>
-              </Link>
-            )}
-            <button
-              type="button"
-              className={styles.arrow}
-              aria-label="Projet précédent"
-              disabled={!canPrev}
-              onClick={() => goTo(Math.max(active - 1, 0))}
-            >
-              <Icon name="arrowLeft" size="s" />
-            </button>
-            <button
-              type="button"
-              className={styles.arrow}
-              aria-label="Projet suivant"
-              disabled={!canNext}
-              onClick={() => goTo(Math.min(active + 1, projects.length - 1))}
-            >
-              <Icon name="arrowRight" size="s" />
-            </button>
-          </div>
-        }
-      />
+      {showHead && (
+        <SectionHead
+          index={index}
+          label={label}
+          title={title}
+          accent={accent}
+          as={headingLevel}
+          action={
+            isGrid ? undefined : (
+              <div className={styles.controls}>
+                {showAllLink && (
+                  <Link href="/work" className={styles.all}>
+                    Voir tous les projets
+                    <span>
+                      <Icon name="arrowUpRight" size="xs" />
+                    </span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className={styles.arrow}
+                  aria-label="Projet précédent"
+                  disabled={!canPrev}
+                  onClick={() => goTo(Math.max(active - 1, 0))}
+                >
+                  <Icon name="arrowLeft" size="s" />
+                </button>
+                <button
+                  type="button"
+                  className={styles.arrow}
+                  aria-label="Projet suivant"
+                  disabled={!canNext}
+                  onClick={() => goTo(Math.min(active + 1, projects.length - 1))}
+                >
+                  <Icon name="arrowRight" size="s" />
+                </button>
+              </div>
+            )
+          }
+        />
+      )}
 
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scroll container must be keyboard reachable */}
-      <ul ref={trackRef} className={styles.track} tabIndex={0} onKeyDown={onKeyDown}>
+      <ul
+        ref={trackRef}
+        className={isGrid ? styles.grid : styles.track}
+        tabIndex={isGrid ? undefined : 0}
+        onKeyDown={isGrid ? undefined : onKeyDown}
+      >
         {projects.map((project, i) => (
           <li
             key={project.slug}
-            className={styles.slide}
-            aria-roledescription="diapositive"
-            aria-label={`${i + 1} sur ${projects.length} : ${project.name}`}
+            className={isGrid ? undefined : styles.slide}
+            aria-roledescription={isGrid ? undefined : "diapositive"}
+            aria-label={isGrid ? undefined : `${i + 1} sur ${projects.length} : ${project.name}`}
           >
             <article className={styles.card}>
               <Link
@@ -156,7 +171,7 @@ export function ProjectSlider({
                     src={project.image}
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 90vw, 640px"
+                    sizes="(max-width: 768px) 90vw, 50vw"
                     priority={i < 2}
                   />
                 )}
@@ -189,14 +204,16 @@ export function ProjectSlider({
         ))}
       </ul>
 
-      <div className={styles.progress} aria-hidden="true">
-        <span
-          style={{
-            width: `${100 / projects.length}%`,
-            transform: `translateX(${active * 100}%)`,
-          }}
-        />
-      </div>
+      {!isGrid && (
+        <div className={styles.progress} aria-hidden="true">
+          <span
+            style={{
+              width: `${100 / projects.length}%`,
+              transform: `translateX(${active * 100}%)`,
+            }}
+          />
+        </div>
+      )}
     </section>
   );
 }
