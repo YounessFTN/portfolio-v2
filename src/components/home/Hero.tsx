@@ -1,11 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Icon } from "@once-ui-system/core";
-import { contact, person } from "@/resources";
+import { person } from "@/resources";
 import styles from "./Hero.module.scss";
 
 export const Hero = () => (
   <section className={styles.hero} aria-labelledby="hero-title">
+    {/* Soft blue light blobs drifting slowly behind everything. */}
+    <div className={styles.glow} aria-hidden="true">
+      <span className={styles.blobA} />
+      <span className={styles.blobB} />
+      <span className={styles.blobC} />
+    </div>
+
     <span className={styles.watermark} aria-hidden="true">
       dev
     </span>
@@ -25,10 +30,6 @@ export const Hero = () => (
           Je conçois et développe des SaaS, des MVP et des applications web sur mesure, simples,
           rapides et prêts à vendre.
         </p>
-        <Link href="#projets" className={styles.more}>
-          Voir mes projets
-          <Icon name="arrowRight" size="m" />
-        </Link>
       </div>
     </div>
 
@@ -42,14 +43,5 @@ export const Hero = () => (
       className={styles.portrait}
     />
 
-    <Link href="#projets" className={`${styles.rail} ${styles.railLeft}`}>
-      <span>Défiler</span>
-      <i aria-hidden="true" />
-    </Link>
-    <Link href={contact.path} className={`${styles.rail} ${styles.railRight}`}>
-      <span>Discutons</span>
-      <i aria-hidden="true" />
-      <b aria-hidden="true" />
-    </Link>
   </section>
 );
