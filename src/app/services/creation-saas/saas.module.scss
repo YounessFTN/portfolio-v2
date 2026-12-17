@@ -362,3 +362,41 @@ $accent: #2563eb;
     cursor: default;
   }
 }
+
+/* Phones: tighter cards so each one fits without feeling oversized. */
+@include breakpoints.s {
+  .feature,
+  .budget {
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+
+    h3 {
+      margin-top: 0.75rem;
+      font-size: 1.1875rem;
+    }
+  }
+
+  .budget strong {
+    margin-top: 0.75rem;
+    font-size: 1.375rem;
+  }
+
+  .compareStock,
+  .compareCustom {
+    gap: 1.125rem;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+  }
+}
+
+@include breakpoints.s {
+  .intro {
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .headline {
+    font-size: clamp(2.125rem, 9.5vw, 2.5rem);
+  }
+}

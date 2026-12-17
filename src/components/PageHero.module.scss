@@ -144,3 +144,21 @@ $blue: #2f5bff;
     animation: none;
   }
 }
+
+@include breakpoints.s {
+  .hero {
+    padding-block: 1.5rem 1.75rem;
+  }
+
+  .text {
+    gap: 0.875rem;
+  }
+
+  .title {
+    font-size: clamp(2.125rem, 9.5vw, 2.5rem);
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}

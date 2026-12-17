@@ -699,3 +699,90 @@ $accent-soft: #5fb4ff;
     background: rgb(255 255 255 / 0.1);
   }
 }
+
+/* Phones: smaller type, tighter cards and less dead space, so every
+   section fits a 375px screen without feeling oversized. */
+@include breakpoints.s {
+  .title {
+    font-size: clamp(1.875rem, 8.4vw, 2.25rem);
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .statement {
+    font-size: 1.3125rem;
+    line-height: 1.28;
+  }
+
+  .statValue {
+    font-size: 2.25rem;
+  }
+
+  .dark {
+    padding-block: 2.5rem 1rem;
+
+    .title {
+      font-size: clamp(1.875rem, 8.4vw, 2.25rem);
+    }
+  }
+
+  .services {
+    gap: 1rem;
+  }
+
+  .service {
+    gap: 1.125rem;
+    padding: 0.625rem;
+    border-radius: 1.125rem;
+  }
+
+  .serviceMedia {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+  }
+
+  .serviceBody {
+    gap: 0.875rem;
+    padding: 0 0.5rem 0.75rem;
+
+    h3 {
+      font-size: 1.625rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+  }
+
+  .step,
+  .stepAccent {
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+
+    h3 {
+      margin-top: 0.75rem;
+      font-size: 1.1875rem;
+    }
+
+    p {
+      font-size: 0.875rem;
+    }
+  }
+
+  .cta {
+    gap: 1.125rem;
+    padding: 2.75rem 1.25rem;
+
+    h2 {
+      font-size: clamp(1.875rem, 8.4vw, 2.25rem);
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+}

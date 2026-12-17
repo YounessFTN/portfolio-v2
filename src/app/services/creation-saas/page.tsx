@@ -108,7 +108,7 @@ const featureIcons = ["person", "document", "grid", "eye", "book", "email"];
 
 export default function CreationSaas() {
   return (
-    <Column maxWidth="l" fillWidth paddingBottom="12" gap="128" s={{ gap: "80" }}>
+    <Column maxWidth="l" fillWidth paddingBottom="12" gap="128" s={{ gap: "56" }}>
       <JsonLd
         nodes={[
           webPage({

@@ -21,7 +21,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <Column maxWidth="l" gap="128" paddingY="12" horizontal="center" s={{ gap: "80" }}>
+    <Column maxWidth="l" gap="128" paddingY="12" horizontal="center" s={{ gap: "56" }}>
       <JsonLd
         nodes={[
           webPage({

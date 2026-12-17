@@ -26,6 +26,7 @@
   width: min(80rem, calc(100vw - 3rem));
   align-self: center;
   padding-top: clamp(1.5rem, 5vh, 3.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
 
   @include breakpoints.m {
     grid-template-columns: minmax(0, 1fr);
@@ -156,6 +157,46 @@
 
 .content {
   min-width: 0;
+}
+
+/* Phones: compact profile and calmer type so the page doesn't feel huge. */
+@include breakpoints.s {
+  .layout {
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+
+  .profile {
+    gap: 0.625rem;
+  }
+
+  .photo {
+    max-width: 6.5rem;
+    border-radius: 1.125rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .name {
+    font-size: 2rem;
+  }
+
+  .role {
+    font-size: 0.9375rem;
+  }
+
+  .content {
+    font-size: 0.9375rem;
+
+    > div:first-child {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    h2 {
+      font-size: 1.75rem !important;
+      line-height: 1.15 !important;
+    }
+  }
 }
 
 @keyframes rise {
