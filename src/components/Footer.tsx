@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@once-ui-system/core";
-import { about, contact, cv, person, saas, social, work } from "@/resources";
+import { about, contact, cv, guides, person, saas, social, work } from "@/resources";
 import styles from "./Footer.module.scss";
 
 const columns = [
@@ -16,8 +16,11 @@ const columns = [
   {
     title: "Ressources",
     links: [
-      { label: "CV", href: cv.path },
       { label: "Création de SaaS", href: saas.path },
+      { label: "Guides", href: guides.path },
+      { label: "Créer un SaaS", href: `${guides.path}/comment-creer-un-saas` },
+      { label: "Prix d'un SaaS", href: `${guides.path}/prix-creation-saas` },
+      { label: "CV", href: cv.path },
       { label: "Réserver un appel", href: contact.calendar.link },
     ],
   },

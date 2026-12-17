@@ -4,8 +4,10 @@ import { LogoStrip } from "@/components/home/LogoStrip";
 import { SectionHead } from "@/components/home/SectionHead";
 import { Faq, FinalCta, Process, Services } from "@/components/home/Sections";
 import { JsonLd } from "@/components/JsonLd";
-import { baseURL, contact, saas } from "@/resources";
-import { breadcrumb, ids, webPage } from "@/resources/jsonld";
+import { baseURL, contact, guides, saas } from "@/resources";
+import { breadcrumb, faqPage, ids, webPage } from "@/resources/jsonld";
+import { faq } from "@/resources/faq";
+import { GuideCards } from "@/components/guides/GuideCards";
 import { pageMetadata } from "@/utils/metadata";
 import { Column, Icon } from "@once-ui-system/core";
 import styles from "./saas.module.scss";
@@ -130,6 +132,7 @@ export default function CreationSaas() {
             ],
             url: `${baseURL}${saas.path}`,
           },
+          faqPage(saas.path, faq),
           breadcrumb([
             { name: "Accueil", path: "/" },
             { name: saas.label, path: saas.path },
@@ -268,8 +271,27 @@ export default function CreationSaas() {
       {/* (06) FAQ: same as home ----------------------------------------- */}
       <Faq index="06" />
 
+      {/* (07) Guides for people who don't know where to start ---------- */}
+      <section className={styles.block} aria-labelledby="guides-title">
+        <Reveal>
+          <SectionHead
+            index="07"
+            label="Guides"
+            title="Pas encore prêt ?"
+            accent="Commencez par ces guides."
+            description="Les étapes pour créer un SaaS, son prix réel, le MVP et le cahier des charges : de quoi avancer sur votre idée avant même de m'appeler."
+            action={
+              <Link href={guides.path} className={styles.secondary}>
+                Tous les guides
+              </Link>
+            }
+          />
+        </Reveal>
+        <GuideCards limit={3} />
+      </section>
+
       <FinalCta
-        label="(07) — Parlons-en"
+        label="(08) — Parlons-en"
         title="Parlons de votre SaaS"
         description="Décrivez votre idée en 2 minutes ou réservez un appel gratuit : vous repartez avec un plan clair."
       />

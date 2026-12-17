@@ -1,8 +1,9 @@
 import { getPosts } from "@/utils/utils";
+import { getGuides } from "@/utils/guides";
 import { baseURL, routes as routesConfig } from "@/resources";
 
 // Update when page content changes, so lastmod stays meaningful for crawlers
-const SITE_LAST_UPDATED = "2026-10-17";
+const SITE_LAST_UPDATED = "2026-12-17";
 
 export default async function sitemap() {
   const blogs = (routesConfig["/blog"] ? getPosts(["src", "app", "blog", "posts"]) : []).map((post) => ({
@@ -15,6 +16,11 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }));
 
+  const guides = (routesConfig["/guides"] ? getGuides() : []).map((guide) => ({
+    url: `${baseURL}/guides/${guide.slug}`,
+    lastModified: guide.metadata.updatedAt || guide.metadata.publishedAt,
+  }));
+
   const activeRoutes = Object.keys(routesConfig).filter(
     (route) => routesConfig[route as keyof typeof routesConfig],
   );
@@ -24,5 +30,5 @@ export default async function sitemap() {
     lastModified: SITE_LAST_UPDATED,
   }));
 
-  return [...routes, ...blogs, ...works];
+  return [...routes, ...guides, ...blogs, ...works];
 }

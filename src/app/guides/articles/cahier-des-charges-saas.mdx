@@ -1,0 +1,91 @@
+---
+title: "Cahier des charges d'un SaaS : modèle simple et exemple à copier"
+seoTitle: "Cahier des charges SaaS : modèle simple et exemple"
+label: "Cahier des charges SaaS"
+publishedAt: "2026-12-17"
+updatedAt: "2026-12-17"
+summary: "Le modèle de cahier des charges que je demande avant de chiffrer un SaaS ou un logiciel sur mesure : 9 rubriques, un exemple rempli, et les erreurs qui font exploser un devis."
+keywords:
+  - cahier des charges SaaS
+  - cahier des charges logiciel
+  - cahier des charges application web
+  - modèle cahier des charges
+faq:
+  - question: "Quelle longueur pour le cahier des charges d'un SaaS ?"
+    answer: "Deux à cinq pages suffisent pour un MVP. L'objectif n'est pas d'être exhaustif mais d'être clair : le problème, les utilisateurs, le parcours clé, les fonctionnalités indispensables et les contraintes."
+  - question: "Faut-il un cahier des charges pour demander un devis ?"
+    answer: "Ce n'est pas obligatoire. Un appel découverte permet de cadrer le besoin ensemble. Mais un cahier des charges, même court, rend le devis plus précis et évite les allers-retours."
+  - question: "Qui rédige le cahier des charges ?"
+    answer: "Le porteur de projet décrit le besoin métier. Le développeur complète ensuite la partie technique (architecture, outils, hébergement) lors du cadrage."
+---
+
+Un bon cahier des charges ne sert pas à impressionner : il sert à ce que vous et votre développeur parliez **du même logiciel**. Pas besoin de vocabulaire technique, ni de 40 pages. Voici le modèle que je propose à mes clients avant de chiffrer un SaaS.
+
+## Les 9 rubriques du modèle
+
+### 1. Le contexte et le problème
+
+En quelques lignes : qui êtes-vous, quel problème voulez-vous régler, comment est-il réglé aujourd'hui (tableur, papier, outil inadapté…) ?
+
+### 2. Les utilisateurs et leurs rôles
+
+Qui va utiliser le logiciel ? Par exemple : administrateur, manager, membre de l'équipe, client final. Pour chaque rôle, ce qu'il peut voir et faire.
+
+### 3. Le parcours clé
+
+Décrivez, étape par étape, ce que fait l'utilisateur principal du début à la fin. C'est la colonne vertébrale du MVP.
+
+### 4. Les fonctionnalités, classées
+
+Rangez chaque fonctionnalité dans une catégorie :
+
+- **indispensable** au premier client (MVP) ;
+- **importante** pour la version suivante ;
+- **idée** à tester plus tard.
+
+### 5. Le modèle économique
+
+Gratuit, abonnement mensuel, prix par utilisateur, paiement à l'usage, essai gratuit ? Cela détermine la façon d'intégrer Stripe.
+
+### 6. Les outils à connecter
+
+Les logiciels et API avec lesquels votre SaaS doit communiquer : paiement, agenda, CRM, comptabilité, envoi d'e-mails ou de SMS, outils internes.
+
+### 7. Les données
+
+Quelles informations le logiciel stocke-t-il ? Y a-t-il des données à importer depuis un ancien outil ? Des données sensibles (santé, finances) qui imposent des précautions particulières ?
+
+### 8. Le design et les exemples
+
+Des logiciels dont vous aimez l'ergonomie, une charte graphique existante, des maquettes même dessinées à la main : tout aide.
+
+### 9. Le budget et le délai
+
+Une fourchette de budget et une date souhaitée. Ce n'est pas un piège : cela permet de vous proposer le bon périmètre plutôt qu'un devis hors sujet.
+
+## Exemple rempli (version courte)
+
+> **Problème** : les agences de porte-à-porte suivent leurs ventes dans des fichiers Excel envoyés par WhatsApp. Les managers n'ont aucune vue d'ensemble en temps réel.
+>
+> **Rôles** : directeur d'agence (voit tout), manager (voit son équipe), commercial (saisit ses ventes).
+>
+> **Parcours clé** : le commercial se connecte sur son téléphone, saisit une vente en 30 secondes, le manager la voit apparaître dans son tableau de bord.
+>
+> **MVP** : comptes et rôles, saisie de vente mobile, tableau de bord par équipe, export.
+>
+> **Plus tard** : carte des secteurs, classement des commerciaux, formation intégrée.
+
+C'est, en simplifié, le point de départ de [Sabriom](/work/sabriom), un SaaS que j'ai conçu pour ce métier.
+
+## Les erreurs qui font exploser un devis
+
+- **Tout mettre dans le MVP** : chaque fonctionnalité « au cas où » coûte du temps et retarde le lancement.
+- **Décrire des solutions au lieu de besoins** : « il faut un bouton vert » dit moins que « le manager doit valider une vente en un clic ».
+- **Oublier les rôles** : ajouter des permissions après coup oblige à reprendre une partie du logiciel.
+- **Oublier les données existantes** : une migration depuis un ancien outil se prévoit dès le départ.
+
+## Et ensuite ?
+
+Avec ce document, un développeur peut vous faire un devis précis et découpé en lots. Si vous préférez, on peut aussi le construire ensemble pendant un appel découverte d'une heure.
+
+Pour la suite : [comment créer un SaaS étape par étape](/guides/comment-creer-un-saas), puis [créer un MVP SaaS](/guides/mvp-saas). Et quand vous êtes prêt, [envoyez-moi votre cahier des charges](/contact) : vous recevez un devis détaillé sous 48 h.

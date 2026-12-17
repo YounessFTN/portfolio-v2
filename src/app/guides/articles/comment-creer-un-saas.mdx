@@ -1,0 +1,103 @@
+---
+title: "Comment créer un SaaS en 2026 : le guide étape par étape, même sans être développeur"
+seoTitle: "Comment créer un SaaS en 2026 : guide étape par étape"
+label: "Comment créer un SaaS"
+publishedAt: "2026-12-17"
+updatedAt: "2026-12-17"
+summary: "Vous avez une idée de SaaS mais vous ne savez pas par où commencer ? Les 8 étapes pour passer de l'idée au logiciel en ligne : valider le besoin, cadrer le MVP, choisir qui développe, budget, mise en ligne et premiers clients."
+keywords:
+  - créer un SaaS
+  - comment créer un SaaS
+  - lancer un SaaS
+  - développer un SaaS
+faq:
+  - question: "Peut-on créer un SaaS sans savoir coder ?"
+    answer: "Oui. Le porteur de projet apporte la connaissance du métier, des clients et du problème à résoudre. Le développement peut être confié à un développeur freelance ou à une agence, ou réalisé en no-code pour un premier prototype. Ce qui compte, c'est de garder la propriété du code et des comptes techniques."
+  - question: "Combien de temps faut-il pour créer un SaaS ?"
+    answer: "Comptez quelques semaines pour un MVP bien cadré (un parcours clé, des comptes utilisateurs, un paiement) et plusieurs mois pour une première version complète avec abonnements, rôles et back-office."
+  - question: "Quel budget prévoir pour lancer un SaaS ?"
+    answer: "En freelance, un MVP démarre généralement entre 3 000 et 8 000 €, et une première version complète se situe plutôt entre 8 000 et 20 000 €. Ajoutez l'hébergement et les outils (souvent quelques dizaines d'euros par mois au début) et un budget de maintenance."
+  - question: "Faut-il un associé technique (CTO) pour lancer un SaaS ?"
+    answer: "Pas forcément au début. Beaucoup de SaaS démarrent avec un MVP développé par un freelance, ce qui permet de valider le marché avant de recruter ou de s'associer. Un associé technique devient utile quand le produit a des clients et doit évoluer chaque semaine."
+---
+
+Beaucoup de gens ont une bonne idée de logiciel : un outil qui manque dans leur métier, un tableur devenu ingérable, un processus que tout le monde fait à la main. Ce qui bloque, c'est rarement l'idée. C'est de savoir **par où commencer quand on n'est pas développeur**.
+
+Ce guide reprend la méthode que j'applique pour mes clients et pour mes propres SaaS ([Rzner](/work/rzner), [Sabriom](/work/sabriom), [Qoul](/work/qoul)), de l'idée au produit en ligne.
+
+## Qu'est-ce qu'un SaaS, concrètement ?
+
+Un SaaS (Software as a Service) est un logiciel utilisé dans le navigateur, sans installation, que les clients paient le plus souvent par abonnement. Gmail, Notion ou Doctolib sont des SaaS. Techniquement, un SaaS réunit presque toujours les mêmes briques :
+
+- des **comptes utilisateurs** (inscription, connexion, mot de passe oublié) ;
+- une **fonctionnalité cœur**, celle pour laquelle vos clients paient ;
+- des **abonnements et paiements**, en général avec Stripe ;
+- un **tableau de bord** pour l'utilisateur et un **back-office** pour vous ;
+- une **base de données** où les données de chaque client restent séparées.
+
+Bonne nouvelle : seule la fonctionnalité cœur est vraiment propre à votre projet. Le reste est éprouvé et se développe vite.
+
+## Étape 1 : partir d'un problème, pas d'une liste de fonctionnalités
+
+Avant de parler technique, écrivez en une phrase **qui** a **quel problème**, et **comment ils le règlent aujourd'hui**. Par exemple : « les agences de porte-à-porte suivent leurs ventes sur des fichiers Excel envoyés par WhatsApp ». C'est exactement le point de départ de [Sabriom](/work/sabriom).
+
+Si les gens règlent déjà le problème avec un tableur, des e-mails ou un outil bricolé, c'est plutôt bon signe : le besoin existe.
+
+## Étape 2 : valider avant de développer
+
+Parlez à 10 ou 15 personnes de votre cible. Ne présentez pas votre idée : demandez-leur comment elles travaillent, ce qui leur fait perdre du temps et combien cela leur coûte. Vous cherchez des réponses concrètes, pas des « ce serait génial ».
+
+Un signal fort : quelqu'un accepte de payer, de pré-commander ou de tester une version très simple. Une page d'attente avec une liste d'inscription peut suffire pour mesurer l'intérêt.
+
+## Étape 3 : vérifier qu'un outil existant ne fait pas déjà le travail
+
+Un SaaS sur mesure n'a de sens que si les outils du marché ne conviennent pas, ou si vous voulez **vendre** votre propre logiciel. Faites le tour des concurrents : leurs prix, ce que leurs clients leur reprochent dans les avis. Ces reproches sont souvent votre meilleure piste de différenciation.
+
+## Étape 4 : cadrer un MVP
+
+Le MVP (produit minimum viable) est la plus petite version de votre logiciel qui règle vraiment le problème d'un client. Il ne fait **qu'une chose, mais bien**. La règle : un seul parcours clé, de l'inscription jusqu'au moment où l'utilisateur obtient ce qu'il est venu chercher.
+
+Listez toutes vos idées de fonctionnalités, puis rangez-les en trois colonnes : indispensable au premier client, utile plus tard, idée à tester. Seule la première colonne entre dans le MVP. J'explique la méthode en détail dans le guide [créer un MVP SaaS](/guides/mvp-saas).
+
+## Étape 5 : écrire un cahier des charges simple
+
+Pas besoin d'un document de 40 pages. Deux à cinq pages suffisent : le problème, les utilisateurs et leurs rôles, le parcours clé, les fonctionnalités du MVP, les outils à connecter, vos contraintes de budget et de délai. Vous pouvez partir de mon [modèle de cahier des charges SaaS](/guides/cahier-des-charges-saas).
+
+## Étape 6 : choisir qui va développer
+
+Trois options s'offrent à vous quand vous ne codez pas :
+
+- **le no-code** (Bubble, Softr, Glide…) : idéal pour un prototype à tester, plus limité dès que le produit grandit ;
+- **un développeur freelance** : un interlocuteur unique, des coûts plus bas qu'une agence, adapté à un MVP et à une première version ;
+- **une agence** : une équipe complète, utile pour de gros projets avec plusieurs métiers en parallèle, à un prix plus élevé.
+
+Je compare les trois en détail dans [créer un SaaS sans savoir coder](/guides/creer-un-saas-sans-coder). Quel que soit votre choix, exigez que **le code, l'hébergement et la base de données soient à votre nom**.
+
+## Étape 7 : développer par petites livraisons
+
+Un bon développement SaaS avance par livraisons régulières sur un environnement de test. Vous testez le produit chaque semaine ou toutes les deux semaines, vous corrigez le tir tôt, et il n'y a pas d'effet tunnel de trois mois suivi d'une mauvaise surprise.
+
+Côté technique, privilégiez une stack répandue (par exemple Next.js, Node.js, PostgreSQL et Stripe) : n'importe quel développeur pourra reprendre le projet plus tard.
+
+## Étape 8 : mettre en ligne et trouver les premiers clients
+
+La mise en ligne comprend le nom de domaine, l'hébergement, les e-mails transactionnels, les paiements en mode réel, les mentions légales, la politique de confidentialité (RGPD) et un suivi des erreurs. Prévoyez ensuite un budget de maintenance et d'évolution : un SaaS vit avec les retours de ses utilisateurs.
+
+Vos premiers clients viendront rarement d'eux-mêmes. Retournez voir les personnes interrogées à l'étape 2 : ce sont vos premiers utilisateurs naturels.
+
+## Combien coûte la création d'un SaaS ?
+
+Tout dépend du périmètre. En freelance, un MVP démarre généralement **entre 3 000 et 8 000 €**, une première version complète se situe plutôt **entre 8 000 et 20 000 €**. Le détail par poste est dans le guide [prix de la création d'un SaaS](/guides/prix-creation-saas).
+
+## En résumé
+
+1. Écrivez le problème en une phrase.
+2. Parlez à 10 à 15 clients potentiels.
+3. Vérifiez la concurrence.
+4. Réduisez votre idée à un MVP.
+5. Rédigez un cahier des charges court.
+6. Choisissez no-code, freelance ou agence.
+7. Développez par livraisons régulières.
+8. Mettez en ligne et allez chercher vos premiers clients.
+
+Vous avez une idée de SaaS et vous ne savez pas comment la lancer ? C'est précisément mon métier : [je conçois et développe des SaaS sur mesure](/services/creation-saas), de l'idée à la mise en ligne. Un appel d'une heure suffit pour repartir avec un plan clair.

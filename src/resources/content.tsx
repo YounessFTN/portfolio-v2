@@ -61,8 +61,8 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Accueil",
-  title: `Développeur full stack freelance à Lyon | ${person.name}`,
-  description: `Développeur full stack freelance à Lyon, je conçois votre SaaS, MVP ou application web sur mesure (Next.js, Node.js, Prisma, Stripe). Devis détaillé sous 48 h.`,
+  title: `Développeur SaaS & logiciel sur mesure à Lyon | ${person.name}`,
+  description: `Une idée de SaaS ou de logiciel, sans savoir par où commencer ? Développeur full stack freelance à Lyon, je le conçois et le mets en ligne. Devis sous 48 h.`,
   headline: (
     <>Votre SaaS, de l'idée à la mise en ligne.</>
   ),
@@ -388,6 +388,13 @@ const saas: BasePageConfig = {
   description: `Développeur freelance à Lyon, je crée votre logiciel SaaS sur mesure : cadrage, MVP, abonnements Stripe, comptes utilisateurs, mise en ligne et maintenance.`,
 };
 
+const guides: BasePageConfig = {
+  path: "/guides",
+  label: "Guides",
+  title: `Guides pour créer son SaaS ou son logiciel sur mesure | ${person.name}`,
+  description: `Comment créer un SaaS, combien il coûte, comment cadrer un MVP ou faire développer un logiciel sur mesure : des guides concrets par un développeur SaaS freelance à Lyon.`,
+};
+
 // Configuration du CV - Modifier le chemin ici pour changer le fichier affiché
 const cv = {
   path: "/cv",
@@ -409,6 +416,7 @@ export {
   home,
   newsletter,
   person,
+  guides,
   saas,
   social,
   work,

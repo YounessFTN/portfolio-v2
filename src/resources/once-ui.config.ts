@@ -25,6 +25,7 @@ const routes: RoutesConfig = {
   "/cv": true,
   "/contact": true,
   "/services/creation-saas": true,
+  "/guides": true,
 };
 
 const display: DisplayConfig = {

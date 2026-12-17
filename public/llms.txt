@@ -9,6 +9,15 @@ Ce site (https://www.fatine.fr) est son portfolio et sa page de contact. Langue 
 - [Contact et devis](https://www.fatine.fr/contact): prestations proposées (SaaS complet, MVP / prototype, application web métier, refonte / évolution, automatisation et intégrations), méthode en 4 étapes (appel découverte d'une heure, cadrage et devis détaillé sous 48 h, développement itératif avec livraisons régulières, mise en ligne et suivi), formulaire de projet.
 - [Prise de rendez-vous](https://cal.com/youness-fatine/rendez-vous): appel découverte d'une heure.
 
+## Guides (pour les porteurs de projet qui ne sont pas développeurs)
+- [Tous les guides](https://www.fatine.fr/guides)
+- [Comment créer un SaaS](https://www.fatine.fr/guides/comment-creer-un-saas): les 8 étapes de l'idée au logiciel en ligne, même sans être développeur (valider le besoin, cadrer le MVP, cahier des charges, choisir qui développe, mise en ligne).
+- [Créer un SaaS sans savoir coder](https://www.fatine.fr/guides/creer-un-saas-sans-coder): comparaison no-code, développeur freelance et agence (prix, délais, limites, propriété du code).
+- [Prix de la création d'un SaaS](https://www.fatine.fr/guides/prix-creation-saas): fourchettes en freelance (MVP 3 000 à 8 000 €, première version complète 8 000 à 20 000 €), facteurs de prix, coûts après la mise en ligne.
+- [Créer un MVP SaaS](https://www.fatine.fr/guides/mvp-saas): définition, contenu d'un MVP, méthode en 4 étapes, budget et délai.
+- [Cahier des charges d'un SaaS](https://www.fatine.fr/guides/cahier-des-charges-saas): modèle en 9 rubriques et exemple rempli.
+- [Faire développer un logiciel sur mesure](https://www.fatine.fr/guides/logiciel-sur-mesure): quand le sur mesure vaut le coup, étapes, prix, pièges à éviter.
+
 ## Profil
 - [À propos](https://www.fatine.fr/about): parcours (freelance depuis 2024, Mintfull Agency 2025-2026 en alternance et stage, formation WebTech Institute B3 Bachelor Informatique 2023-2026, ESGI M1 Mastère Ingénierie du Web 2026-2028), compétences techniques (front-end, back-end, CMS et e-commerce, design, DevOps).
 - [CV (PDF)](https://www.fatine.fr/images/CV-Youness-Fatine.pdf): CV téléchargeable.
