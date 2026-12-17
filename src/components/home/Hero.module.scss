@@ -28,29 +28,21 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   flex-direction: column;
   color: #fff;
   background:
-    radial-gradient(55% 65% at 62% 62%, #4ea7f2 0%, rgb(78 167 242 / 0) 70%),
-    radial-gradient(70% 55% at 0% 0%, #0a2c66 0%, rgb(10 44 102 / 0) 70%),
-    linear-gradient(135deg, #0c3a80 0%, #1660c2 50%, #2a83de 100%);
+    radial-gradient(70% 60% at 10% 0%, #1a5fd0 0%, rgb(26 95 208 / 0) 70%),
+    linear-gradient(140deg, #0a2a6b 0%, #071a45 55%, #030b1f 100%);
 }
 
-.watermark {
+.background {
   position: absolute;
-  z-index: -1;
-  left: -0.02em;
-  top: 47%;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(12rem, 40vw, 44rem);
-  line-height: 0.72;
-  letter-spacing: -0.07em;
-  color: rgb(255 255 255 / 0.1);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  animation: drift 1600ms $ease-out-expo both;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1200ms ease;
 
-  @include breakpoints.m {
-    top: 40%;
+  &[data-ready="true"] {
+    opacity: 1;
   }
 }
 
@@ -64,7 +56,6 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   gap: 1.75rem;
   margin-inline: $gutter;
   padding-block: 1.75rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
   animation: fade 900ms ease both;
 }
 
@@ -159,98 +150,141 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   }
 }
 
-/* Copy ------------------------------------------------------------------ */
+/* Intro: paragraph, rule, button + proof (top left) -------------------- */
 
-.content {
+.intro {
   position: relative;
-  z-index: 1;
-  flex: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  width: min(54%, 48rem);
-  padding: clamp(2.5rem, 6vh, 5.5rem) 0 clamp(3rem, 8vh, 6rem) calc($gutter + clamp(0rem, 4.5vw, 4.5rem));
+  width: min(36rem, 46%);
+  margin-left: $gutter;
+  padding-top: clamp(2rem, 7vh, 4.5rem);
 
   @include breakpoints.m {
-    width: 100%;
-    padding-right: $gutter;
-    padding-bottom: 0;
-  }
-}
-
-.eyebrow {
-  margin: 0;
-  font-size: 1.25rem;
-  color: rgb(255 255 255 / 0.8);
-  animation: rise 800ms $ease-out-expo 100ms both;
-
-  span {
-    margin-inline: 0.625rem;
-  }
-
-  @include breakpoints.s {
-    font-size: 1rem;
-  }
-}
-
-.title {
-  margin: 2.25rem 0 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(3rem, 1.4rem + 4.6vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  color: #fff;
-  animation: rise 900ms $ease-out-expo 200ms both;
-
-  @include breakpoints.s {
-    margin-top: 1.25rem;
-  }
-}
-
-.titleAccent {
-  display: block;
-  color: $sky;
-}
-
-.bottom {
-  margin-top: auto;
-  padding-top: clamp(2rem, 12vh, 12rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  animation: rise 900ms $ease-out-expo 350ms both;
-
-  @include breakpoints.m {
-    padding-top: 2rem;
+    width: auto;
+    margin-right: $gutter;
   }
 }
 
 .lede {
   margin: 0;
-  max-width: 27rem;
-  font-size: 1.25rem;
-  line-height: 1.45;
+  max-width: 30rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   color: #fff;
   text-wrap: pretty;
+  animation: rise 900ms $ease-out-expo 100ms both;
 }
 
-.hero .more {
+.rule {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: 1px;
+  margin: 2rem 0 1.75rem;
+  background: rgb(255 255 255 / 0.18);
+  transform-origin: left;
+  animation: grow 1100ms $ease-out-expo 250ms both;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  animation: rise 900ms $ease-out-expo 350ms both;
+}
+
+.hero .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #0a2a6b;
+  text-decoration: none;
+}
+
+.ctaIcon,
+.ctaLabel {
+  background: #fff;
+  transition: transform 400ms $ease-out-expo, background 200ms ease;
+}
+
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+}
+
+.ctaLabel {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding-inline: 1.75rem;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hero .cta:hover {
+  .ctaIcon {
+    transform: rotate(45deg);
+  }
+
+  .ctaLabel {
+    background: #dbeafe;
+  }
+}
+
+.hero .proof {
   display: inline-flex;
   align-items: center;
   gap: 0.875rem;
-  width: fit-content;
-  color: $sky;
-  font-size: 1.25rem;
-  font-weight: 600;
+  color: #fff;
   text-decoration: none;
+}
 
-  :global(svg) {
+.avatars {
+  display: flex;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: -0.625rem;
+    border: 2px solid rgb(255 255 255 / 0.9);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 700;
     color: #fff;
-    transition: transform 300ms $ease-out-expo;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+.proofText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+
+  strong {
+    font-size: 1.0625rem;
+    font-weight: 500;
   }
 
-  &:hover :global(svg) {
-    transform: translateX(6px);
+  span {
+    font-size: 0.9375rem;
+    color: rgb(255 255 255 / 0.7);
   }
 }
 
@@ -258,12 +292,12 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
 
 .portrait {
   position: absolute;
-  z-index: 0;
-  right: 2%;
+  z-index: 1;
+  right: 4%;
   bottom: 0;
   width: auto;
-  height: 88%;
-  max-width: 68%;
+  height: 86%;
+  max-width: 56%;
   object-fit: contain;
   object-position: right bottom;
   animation: rise 1300ms $ease-out-expo 150ms both;
@@ -274,72 +308,88 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
     align-self: flex-end;
     height: auto;
     width: 100%;
-    max-width: 40rem;
-    margin-top: 1rem;
+    max-width: 34rem;
+    margin: 1.5rem $gutter 0 auto;
   }
 }
 
-/* Vertical rails ---------------------------------------------------------- */
+/* Giant name + services row (bottom) ------------------------------------ */
 
-.hero .rail {
-  position: absolute;
+/* In front of the photo, like the reference's giant title. */
+.footer {
+  position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  color: #fff;
-  font-size: 1.125rem;
-  text-decoration: none;
+  pointer-events: none;
+  margin-top: auto;
 
-  span {
-    writing-mode: vertical-rl;
+  // Darkens the bottom of the photo so the services row stays readable.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -40% 0 0;
+    background: linear-gradient(to top, rgb(3 11 31 / 0.75), rgb(3 11 31 / 0));
   }
-
-  i {
-    width: 1px;
-    height: 4rem;
-    background: rgb(255 255 255 / 0.7);
-  }
-
-  &:hover {
-    opacity: 0.8;
-  }
+  padding: 0 $gutter clamp(1.25rem, 3vh, 2rem);
 
   @include breakpoints.m {
-    display: none;
+    margin-top: -3rem;
   }
 }
 
-.railLeft {
-  left: calc($gutter + 0.25rem);
-  bottom: 3.5rem;
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: min(14.4vw, 15rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 0.04em 0.2em rgb(3 11 31 / 0.25);
+  animation: rise 1100ms $ease-out-expo 200ms both;
 
-  span {
-    transform: rotate(180deg);
-  }
-
-  i {
-    transform-origin: top;
-    animation: scroll-line 2400ms ease-in-out infinite;
+  @include breakpoints.m {
+    font-size: 13.5vw;
   }
 }
 
-.railRight {
-  right: calc($gutter + 0.25rem);
-  top: 11rem;
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
-  span {
-    transform: rotate(180deg);
+.services {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0.875rem 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  list-style: none;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+  animation: fade 1200ms ease 500ms both;
+
+  li {
+    white-space: nowrap;
   }
 
-  b {
-    width: 0.875rem;
-    height: 0.875rem;
-    margin-top: -1rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1.5px #fff, inset 0 0 0 4px transparent;
-    background: radial-gradient(circle, #fff 0 30%, transparent 34%);
+  .dot {
+    opacity: 0.6;
+  }
+
+  @include breakpoints.s {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.25rem 0.625rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -358,34 +408,20 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   }
 }
 
-@keyframes drift {
+@keyframes grow {
   from {
-    opacity: 0;
-    transform: translateX(-4rem);
-  }
-}
-
-@keyframes scroll-line {
-  0% {
-    transform: scaleY(0);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
+    transform: scaleX(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .watermark,
   .nav,
-  .eyebrow,
-  .title,
-  .bottom,
+  .lede,
+  .rule,
+  .actions,
   .portrait,
-  .railLeft i {
+  .title,
+  .services {
     animation: none;
   }
 }
