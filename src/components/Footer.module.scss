@@ -141,12 +141,3 @@ $ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   font-size: 0.875rem;
   color: var(--neutral-on-background-weak);
 }
-
-.mobileSpacer {
-  display: none;
-
-  @include breakpoints.s {
-    display: block;
-    height: 5rem;
-  }
-}

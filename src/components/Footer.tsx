@@ -88,8 +88,6 @@ export const Footer = () => {
           <span>Conçu et développé à Lyon.</span>
         </div>
       </div>
-      {/* Room for the mobile header bar, which sits at the bottom of the screen. */}
-      <div className={styles.mobileSpacer} />
     </footer>
   );
 };

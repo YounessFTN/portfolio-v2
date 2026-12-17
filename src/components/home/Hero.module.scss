@@ -13,15 +13,15 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   margin-inline: calc(50% - 50vw);
   // Cancels the layout's top spacing (spacer, sticky header slot, paddings)
   // so the panel starts at the very top of the page.
-  --hero-offset: 126px;
+  --hero-offset: 156px;
   margin-top: calc(-1 * var(--hero-offset));
 
   @include breakpoints.m {
-    --hero-offset: 110px;
+    --hero-offset: 140px;
   }
 
   @include breakpoints.s {
-    --hero-offset: 26.25px;
+    --hero-offset: 108.75px;
   }
   min-height: max(40rem, min(100svh, 62rem));
   display: flex;
@@ -54,111 +54,6 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   }
 }
 
-/* Navigation ------------------------------------------------------------ */
-
-.nav {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  margin-inline: $gutter;
-  padding-block: 1.75rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-  animation: fade 900ms ease both;
-}
-
-.hero .logo {
-  display: inline-flex;
-  color: #fff;
-
-  svg {
-    width: 3rem;
-    height: 2rem;
-    fill: currentColor;
-  }
-}
-
-.navDivider {
-  width: 1px;
-  height: 2.5rem;
-  background: rgb(255 255 255 / 0.25);
-
-  @include breakpoints.s {
-    display: none;
-  }
-}
-
-.navLinks {
-  display: flex;
-  gap: 2.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  a {
-    color: #fff;
-    font-size: 1.125rem;
-    text-decoration: none;
-    transition: opacity 200ms ease;
-
-    &:hover {
-      opacity: 0.75;
-    }
-  }
-
-  @include breakpoints.m {
-    gap: 1.25rem;
-  }
-
-  @include breakpoints.s {
-    display: none;
-  }
-}
-
-.navActions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-left: auto;
-}
-
-.hero .cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem 1.375rem;
-  border: 1px solid rgb(255 255 255 / 0.45);
-  border-radius: 999px;
-  color: #fff;
-  font-size: 1rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 200ms ease, border-color 200ms ease;
-
-  &:hover {
-    background: rgb(255 255 255 / 0.1);
-    border-color: #fff;
-  }
-}
-
-.themeButton {
-  display: inline-grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid rgb(255 255 255 / 0.15);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
-  cursor: pointer;
-  transition: background 200ms ease;
-
-  &:hover {
-    background: rgb(255 255 255 / 0.16);
-  }
-}
-
 /* Copy ------------------------------------------------------------------ */
 
 .content {
@@ -168,7 +63,8 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
   display: flex;
   flex-direction: column;
   width: min(54%, 48rem);
-  padding: clamp(2.5rem, 6vh, 5.5rem) 0 clamp(3rem, 8vh, 6rem) calc($gutter + clamp(0rem, 4.5vw, 4.5rem));
+  // Leaves room for the fixed site navigation at the top.
+  padding: calc(6.5rem + clamp(1.5rem, 5vh, 4.5rem)) 0 clamp(3rem, 8vh, 6rem) calc($gutter + clamp(0rem, 4.5vw, 4.5rem));
 
   @include breakpoints.m {
     width: 100%;
@@ -380,7 +276,6 @@ $gutter: clamp(1.25rem, 3vw, 2.75rem);
 
 @media (prefers-reduced-motion: reduce) {
   .watermark,
-  .nav,
   .eyebrow,
   .title,
   .bottom,
